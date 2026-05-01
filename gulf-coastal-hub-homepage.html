@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gulf Coastal Hub | Gulf Coast Radar + Trip Swipe + CyberCheck</title>
+  <meta name="description" content="The connected home page for Gulf Coastal Hub, Gulf Coast Radar, Trip Swipe, CyberCheck, booking, structured data, QR menus, reviews, and local business profiles." />
+
+  <style>
+    :root {
+      --bg: #04101d;
+      --bg2: #071525;
+      --card: rgba(255,255,255,0.078);
+      --card2: rgba(255,255,255,0.12);
+      --border: rgba(255,255,255,0.14);
+      --text: #ffffff;
+      --muted: #b8c4d8;
+      --blue: #149ad6;
+      --teal: #00b8c8;
+      --purple: #7657ff;
+      --pink: #d84fc7;
+      --orange: #f26a21;
+      --gold: #ffc857;
+      --green: #39d98a;
+      --red: #ff5b6e;
+      --shadow: 0 28px 80px rgba(0,0,0,0.42);
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(20,154,214,0.24), transparent 30%),
+        radial-gradient(circle at 82% 7%, rgba(118,87,255,0.20), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(242,106,33,0.14), transparent 32%),
+        linear-gradient(180deg, #04101d 0%, #071525 46%, #030912 100%);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(4,16,29,0.08), rgba(4,16,29,0.97)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=80");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.36;
+    }
+
+    .page-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(4,16,29,0.96), rgba(4,16,29,0.36), rgba(4,16,29,0.96)),
+        radial-gradient(circle at 50% 34%, rgba(118,87,255,0.18), transparent 36%);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(4, 16, 29, 0.74);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--orange));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 18px 42px rgba(118,87,255,0.34);
+      font-size: 24px;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .nav-links a:hover { color: white; }
+
+    .nav-links > a {
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .nav-links > a:hover {
+      background: rgba(255,255,255,0.07);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-toggle {
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: white;
+      font-weight: 900;
+      user-select: none;
+    }
+
+    .dropdown-toggle:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 260px;
+      background: rgba(4,16,29,0.98);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 18px;
+      padding: 10px;
+      z-index: 200;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      backdrop-filter: blur(20px);
+    }
+
+    .dropdown-menu.open {
+      display: grid;
+    }
+
+    .dropdown-menu a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .dropdown-menu a:hover {
+      background: rgba(255,255,255,0.08);
+      color: white;
+    }
+
+    .dropdown-menu a .di {
+      font-size: 20px;
+      width: 28px;
+      text-align: center;
+    }
+
+    /* mobile nav toggle */
+    .nav-mobile-btn {
+      display: none;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: white;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .mobile-nav-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(4,16,29,0.97);
+      z-index: 300;
+      padding: 24px;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-nav-menu.open { display: flex; }
+
+    .mobile-nav-close {
+      align-self: flex-end;
+      font-size: 28px;
+      cursor: pointer;
+      color: var(--muted);
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mobile-nav-menu a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: white;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .mobile-nav-menu a .di { font-size: 24px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 950;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.22s ease;
+      white-space: nowrap;
+      text-align: center;
+      font: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--orange));
+      color: white;
+      box-shadow: 0 18px 44px rgba(118,87,255,0.32);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.16);
+      color: white;
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      padding: 82px 0 58px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: #dce7ff;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(46px, 7vw, 88px);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      margin-bottom: 24px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, white, #72e8ff, #8c74ff, #ff8a3d);
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: #dce5f5;
+      font-size: clamp(18px, 2vw, 23px);
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .hub-card {
+      border-radius: 38px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hub-top {
+      padding: 28px;
+      min-height: 260px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.08), rgba(4,16,29,0.90)),
+        url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .hub-top h3 {
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .hub-body {
+      padding: 24px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .hub-row {
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .hub-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(20,154,214,0.35), rgba(118,87,255,0.30));
+      font-size: 24px;
+    }
+
+    .hub-row b {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .hub-row span {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .hub-tag {
+      color: var(--green);
+      font-weight: 950;
+      font-size: 13px;
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-head {
+      max-width: 890px;
+      margin-bottom: 30px;
+    }
+
+    .section-head.center {
+      text-align: center;
+      margin-inline: auto;
+    }
+
+    .kicker {
+      color: #88dfff;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 950;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.04;
+      letter-spacing: -0.05em;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .ecosystem-card {
+      padding: 30px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.12);
+      min-height: 320px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ecosystem-card::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      right: -120px;
+      top: -120px;
+      background: radial-gradient(circle, rgba(118,87,255,0.22), transparent 70%);
+    }
+
+    .ecosystem-card.gcr::after {
+      background: radial-gradient(circle, rgba(20,154,214,0.25), transparent 70%);
+    }
+
+    .ecosystem-card.cyber::after {
+      background: radial-gradient(circle, rgba(242,106,33,0.22), transparent 70%);
+    }
+
+    .card-icon {
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    .ecosystem-card h3 {
+      font-size: 30px;
+      margin-bottom: 10px;
+      letter-spacing: -0.04em;
+    }
+
+    .ecosystem-card p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 12px;
+      color: #e4edf9;
+      font-weight: 800;
+    }
+
+    .feature-list span::before {
+      content: "✓";
+      color: var(--green);
+      margin-right: 9px;
+      font-weight: 950;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .page-card {
+      min-height: 280px;
+      padding: 34px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.22s ease;
+      cursor: pointer;
+    }
+
+    .page-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.13);
+      border-color: rgba(255,255,255,0.28);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+
+    .pg-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+
+    .page-card b {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .page-card p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .page-card .arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+      color: #88dfff;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .flow-card {
+      padding: 24px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.12);
+      min-height: 230px;
+    }
+
+    .flow-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--orange));
+      font-weight: 950;
+      margin-bottom: 18px;
+    }
+
+    .flow-card h3 {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .flow-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      border-radius: 30px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+
+    .panel-pad {
+      padding: 28px;
+    }
+
+    .panel h3 {
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .data-flow {
+      display: grid;
+      gap: 14px;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .flow-label {
+      font-weight: 950;
+      color: white;
+    }
+
+    .flow-text {
+      color: var(--muted);
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .audience-card {
+      padding: 32px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .audience-card h3 {
+      font-size: 32px;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+
+    .audience-card p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .cta {
+      padding: 48px;
+      border-radius: 36px;
+      background:
+        linear-gradient(135deg, rgba(20,154,214,0.30), rgba(118,87,255,0.25), rgba(242,106,33,0.20)),
+        rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta h2 {
+      margin-bottom: 8px;
+    }
+
+    .cta p {
+      color: #dce5f5;
+      font-size: 18px;
+    }
+
+    footer {
+      padding: 42px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid,
+      .split-grid,
+      .cta {
+        grid-template-columns: 1fr;
+      }
+
+      .ecosystem-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .audience-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .nav-mobile-btn { display: block; }
+    }
+
+    @media (max-width: 760px) {
+      .nav .btn {
+        display: none;
+      }
+
+      .brand {
+        font-size: 14px;
+      }
+
+      .container {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .hero {
+        padding-top: 46px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .hub-row {
+        grid-template-columns: 54px 1fr;
+      }
+
+      .hub-tag {
+        grid-column: 1 / -1;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .page-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-row {
+        grid-template-columns: 1fr;
+      }
+
+      .cta {
+        padding: 30px;
+      }
+
+      .cta .btn,
+      .btn {
+        width: 100%;
+      }
+    }
+  
+    .pnav-btn { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: white; font-size: 22px; cursor: pointer; flex-shrink: 0; }
+    .pnav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4,16,29,0.97);
+      z-index: 999;
+      padding: 24px;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pnav-overlay.open { display: flex; }
+    .pnav-close {
+      align-self: flex-end;
+      font-size: 30px;
+      cursor: pointer;
+      color: rgba(255,255,255,0.5);
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .pnav-overlay a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: white !important;
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .pnav-overlay a:hover { background: rgba(255,255,255,0.12); }
+    .pnav-overlay a .ni { font-size: 22px; min-width: 28px; text-align: center; }
+    .pnav-title {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      padding: 8px 4px 4px;
+    }
+
+</style>
+</head>
+
+<body>
+  <div class="page-bg"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <div class="brand-logo">🌊</div>
+        <div>
+          Gulf Coastal Hub
+          <small>GCR • Trip Swipe • CyberCheck</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#ecosystem">Platform</a>
+        <a href="#flow">How It Works</a>
+        <div class="dropdown">
+          <div class="dropdown-toggle">Pages ▾</div>
+          <div class="dropdown-menu">
+            <a href="gulf-coast-radar-trip-swipe-sales-page.html"><span>🌊</span> Gulf Coast Radar</a>
+            <a href="gulf-coast-radar-trip-swipe-sales-page.html"><span>💜</span> Trip Swipe</a>
+            <a href="booking-platform-cybercheck-gulf-coast-radar.html"><span>📅</span> Booking Platform</a>
+            <a href="structured-data-engine-cybercheck-gcr.html"><span>🧬</span> Structured Data</a>
+            <a href="cybercheck_restaurant_sales_page%202.html"><span>🍽️</span> Restaurants</a>
+            <a href="artist-profile-cybercheck-page.html"><span>🎤</span> Artists</a>
+            <a href="fishing-charter-profile-gulf-coast-radar.html"><span>🎣</span> Fishing Charters</a>
+            <a href="photographer-profile-gulf-coast-radar.html"><span>📸</span> Photographers</a>
+            <a href="rental-business-profile-gulf-coast-radar.html"><span>🏖️</span> Rentals</a>
+            <a href="service-business-profile-gulf-coast-radar.html"><span>🛠️</span> Services</a>
+          </div>
+        </div>
+        <a href="#audiences">For Visitors</a>
+      </nav>
+
+      <button class="nav-mobile-btn" id="mobileMenuBtn">☰</button>
+      <a class="btn btn-primary" href="#pages">Explore Pages</a>
+    </div>
+  </header>
+
+  <div class="mobile-nav-menu" id="mobileMenu">
+    <div class="mobile-nav-close" id="mobileMenuClose">✕</div>
+    <a href="gulf-coast-radar-trip-swipe-sales-page.html"><span class="di">🌊</span> Gulf Coast Radar</a>
+    <a href="gulf-coast-radar-trip-swipe-sales-page.html"><span class="di">💜</span> Trip Swipe</a>
+    <a href="booking-platform-cybercheck-gulf-coast-radar.html"><span class="di">📅</span> Booking Platform</a>
+    <a href="structured-data-engine-cybercheck-gcr.html"><span class="di">🧬</span> Structured Data</a>
+    <a href="cybercheck_restaurant_sales_page%202.html"><span class="di">🍽️</span> Restaurants</a>
+    <a href="artist-profile-cybercheck-page.html"><span class="di">🎤</span> Artists</a>
+    <a href="fishing-charter-profile-gulf-coast-radar.html"><span class="di">🎣</span> Fishing Charters</a>
+    <a href="photographer-profile-gulf-coast-radar.html"><span class="di">📸</span> Photographers</a>
+    <a href="rental-business-profile-gulf-coast-radar.html"><span class="di">🏖️</span> Rentals</a>
+    <a href="service-business-profile-gulf-coast-radar.html"><span class="di">🛠️</span> Services</a>
+    <a href="#ecosystem"><span class="di">⚡</span> Platform</a>
+    <a href="#flow"><span class="di">🔁</span> How It Works</a>
+    <a href="#audiences"><span class="di">👥</span> For Visitors</a>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">One connected platform for local discovery and business tools</div>
+          <h1>Find the coast. <span class="gradient">Book the experience.</span> Power the business.</h1>
+          <p>
+            Gulf Coastal Hub connects Gulf Coast Radar, Trip Swipe, and CyberCheck into one system:
+            tourists discover what to do, businesses get smarter profiles, and structured data powers search,
+            booking, QR menus, reviews, loyalty, SMS, and AI.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#ecosystem">See the Platform</a>
+            <a class="btn btn-secondary" href="#pages">View All Page Types</a>
+          </div>
+
+          <div class="trust-row">
+            <span class="trust-pill">🌊 Gulf Coast Radar</span>
+            <span class="trust-pill">💜 Trip Swipe</span>
+            <span class="trust-pill">🧬 CyberCheck data</span>
+            <span class="trust-pill">📅 Booking platform</span>
+          </div>
+        </div>
+
+        <div class="hub-card">
+          <div class="hub-top">
+            <h3>Everything connects from one structured profile.</h3>
+          </div>
+
+          <div class="hub-body">
+            <div class="hub-row">
+              <div class="hub-icon">⌕</div>
+              <div>
+                <b>Gulf Coast Radar</b>
+                <span>Search restaurants, events, menus, happy hour, activities, and services.</span>
+              </div>
+              <div class="hub-tag">Find</div>
+            </div>
+
+            <div class="hub-row">
+              <div class="hub-icon">💜</div>
+              <div>
+                <b>Trip Swipe</b>
+                <span>Swipe, save, personalize, and build a trip around real interests.</span>
+              </div>
+              <div class="hub-tag">Choose</div>
+            </div>
+
+            <div class="hub-row">
+              <div class="hub-icon">🧬</div>
+              <div>
+                <b>CyberCheck</b>
+                <span>Structured business data, profiles, booking, QR menus, reviews, SMS, and AI.</span>
+              </div>
+              <div class="hub-tag">Power</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">The ecosystem</div>
+          <h2>Three layers. One connected platform.</h2>
+          <p>CyberCheck is the platform. Gulf Coast Radar and Trip Swipe are the discovery tools built on top of it.</p>
+        </div>
+
+        <div class="ecosystem-grid">
+          <article class="ecosystem-card gcr">
+            <div class="card-icon">🌊</div>
+            <h3>Gulf Coast Radar</h3>
+            <p>
+              The public discovery/search layer for tourists and locals.
+            </p>
+            <div class="feature-list">
+              <span>Restaurants, menus, happy hour, live music</span>
+              <span>Activities, rentals, charters, photographers, services</span>
+              <span>Search by keyword, category, location, and feature</span>
+              <span>Business profiles with calls, directions, menus, booking, and saves</span>
+            </div>
+          </article>
+
+          <article class="ecosystem-card">
+            <div class="card-icon">💜</div>
+            <h3>Trip Swipe</h3>
+            <p>
+              The swipe-based discovery and personalization layer.
+            </p>
+            <div class="feature-list">
+              <span>Swipe restaurants, activities, events, and experiences</span>
+              <span>Save what fits the visitor’s trip</span>
+              <span>Build preferences from saves and skips</span>
+              <span>Turn saved places into an itinerary</span>
+            </div>
+          </article>
+
+          <article class="ecosystem-card cyber">
+            <div class="card-icon">🧬</div>
+            <h3>CyberCheck</h3>
+            <p>
+              The structured business data and operator tools layer.
+            </p>
+            <div class="feature-list">
+              <span>Business profiles, menus, services, events, photos, tags</span>
+              <span>Booking, QR menus, reviews, loyalty, SMS, and analytics</span>
+              <span>Data powers Gulf Coast Radar and Trip Swipe</span>
+              <span>AI concierge answers from verified records</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pages">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">Everything in one place</div>
+          <h2>Explore the full platform.</h2>
+          <p>Click any page to see exactly what CyberCheck builds for that business type.</p>
+        </div>
+
+        <div class=”page-grid” style=”display:grid;grid-template-columns:repeat(3,1fr);gap:22px;”>
+          <a class=”page-card” href=”gulf-coast-radar-trip-swipe-sales-page.html”>
+            <div class=”pg-icon”>🌊</div>
+            <b>Gulf Coast Radar</b>
+            <p>Local discovery for restaurants, events, live music, activities, and experiences.</p>
+            <div class=”arrow”>View Page →</div>
+          </a>
+
+          <a class=”page-card” href=”gulf-coast-radar-trip-swipe-sales-page.html”>
+            <div class=”pg-icon”>💜</div>
+            <b>Trip Swipe</b>
+            <p>Swipe places, save favorites, and build a personalized trip itinerary.</p>
+            <div class=”arrow”>View Page →</div>
+          </a>
+
+          <a class=”page-card” href=”booking-platform-cybercheck-gulf-coast-radar.html”>
+            <div class=”pg-icon”>📅</div>
+            <b>Booking Platform</b>
+            <p>Bookings, deposits, availability, SMS confirmations, and review follow-up.</p>
+            <div class=”arrow”>View Page →</div>
+          </a>
+
+          <a class=”page-card” href=”structured-data-engine-cybercheck-gcr.html”>
+            <div class=”pg-icon”>🧬</div>
+            <b>Structured Data</b>
+            <p>The data engine that powers search, AI, QR menus, booking, and profiles.</p>
+            <div class=”arrow”>View Page →</div>
+          </a>
+
+          <a class=”page-card” href=”cybercheck_restaurant_sales_page%202.html”>
+            <div class=”pg-icon”>🍽️</div>
+            <b>Restaurants</b>
+            <p>Dynamic menus, live music, happy hour, QR codes, reservations, and loyalty.</p>
+            <div class=”arrow”>View Page →</div>
+          </a>
+
+          <a class=”page-card” href=”artist-profile-cybercheck-page.html”>
+            <div class=”pg-icon”>🎤</div>
+            <b>Artists</b>
+            <p>Shows, booking packages, music links, tip jar, and SMS fan club.</p>
+            <div class=”arrow”>View Page →</div>
+          </a>
+
+          <a class=”page-card” href=”fishing-charter-profile-gulf-coast-radar.html”>
+            <div class=”pg-icon”>🎣</div>
+            <b>Fishing Charters</b>
+            <p>Trip packages, pricing, booking requests, catch photos, and reviews.</p>
+            <div class=”arrow”>View Page →</div>
+          </a>
+
+          <a class=”page-card” href=”photographer-profile-gulf-coast-radar.html”>
+            <div class=”pg-icon”>📸</div>
+            <b>Photographers</b>
+            <p>Session packages, portfolio, locations, booking, and photo alerts.</p>
+            <div class=”arrow”>View Page →</div>
+          </a>
+
+          <a class=”page-card” href=”rental-business-profile-gulf-coast-radar.html”>
+            <div class=”pg-icon”>🏖️</div>
+            <b>Rentals</b>
+            <p>Inventory, pricing, delivery options, bundles, and rental requests.</p>
+            <div class=”arrow”>View Page →</div>
+          </a>
+
+          <a class=”page-card” href=”service-business-profile-gulf-coast-radar.html”>
+            <div class=”pg-icon”>🛠️</div>
+            <b>Services</b>
+            <p>Quote requests, service area, booking, reviews, and SMS follow-up.</p>
+            <div class=”arrow”>View Page →</div>
+          </a>
+
+          <a class=”page-card” href=”restaurant-profile-gulf-coast-radar.html”>
+            <div class=”pg-icon”>⭐</div>
+            <b>Live Profile Example</b>
+            <p>See what a full customer-facing restaurant profile looks like.</p>
+            <div class=”arrow”>View Page →</div>
+          </a>
+
+          <a class=”page-card” href=”cybercheck_sales_page.html”>
+            <div class=”pg-icon”>📲</div>
+            <b>CyberCheck Platform</b>
+            <p>QR menus, SMS loyalty, smart pages, and the full platform overview.</p>
+            <div class=”arrow”>View Page →</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">How everything connects</div>
+          <h2>The platform flow from tourist to business revenue.</h2>
+          <p>From discovery to booking to follow-up — every step connects back to one structured profile.</p>
+        </div>
+
+        <div class="flow">
+          <article class="flow-card">
+            <div class="flow-number">1</div>
+            <h3>Tourist searches</h3>
+            <p>They use Gulf Coast Radar to find food, happy hour, live music, activities, rentals, charters, or services.</p>
+          </article>
+
+          <article class="flow-card">
+            <div class="flow-number">2</div>
+            <h3>Tourist swipes</h3>
+            <p>Trip Swipe helps them choose what fits by saving or skipping restaurants, events, and experiences.</p>
+          </article>
+
+          <article class="flow-card">
+            <div class="flow-number">3</div>
+            <h3>Tourist acts</h3>
+            <p>They call, get directions, view menu, book, save, share, join loyalty, or request a quote.</p>
+          </article>
+
+          <article class="flow-card">
+            <div class="flow-number">4</div>
+            <h3>Business captures</h3>
+            <p>CyberCheck stores the lead, booking, scan, review, loyalty signup, or customer interaction.</p>
+          </article>
+
+          <article class="flow-card">
+            <div class="flow-number">5</div>
+            <h3>System follows up</h3>
+            <p>SMS, reviews, loyalty, referrals, analytics, and AI build more value from every interaction.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="data">
+      <div class="container split-grid">
+        <div class="panel">
+          <div class="panel-pad">
+            <div class="kicker">The real foundation</div>
+            <h3>The structured data layer is what makes the whole thing work.</h3>
+            <p>
+              Pages are not enough. The value is that each business has structured data:
+              profile info, categories, tags, menus, specials, events, services, booking rules, reviews,
+              photos, QR scans, customer actions, and AI context.
+            </p>
+
+            <div class="data-flow">
+              <div class="flow-row">
+                <div class="flow-label">Enter once</div>
+                <div class="flow-text">Businesses or admin enter details into one structured profile.</div>
+              </div>
+
+              <div class="flow-row">
+                <div class="flow-label">Power everywhere</div>
+                <div class="flow-text">The same data appears in GCR, Trip Swipe, profile pages, QR menus, booking, AI, and reviews.</div>
+              </div>
+
+              <div class="flow-row">
+                <div class="flow-label">Update fast</div>
+                <div class="flow-text">Owners can update specials, menus, availability, and events without rebuilding pages.</div>
+              </div>
+
+              <div class="flow-row">
+                <div class="flow-label">Track value</div>
+                <div class="flow-text">Views, calls, clicks, scans, saves, swipes, bookings, reviews, and referrals become measurable.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-pad">
+            <div class="kicker">Why it matters</div>
+            <h3>One source. Every surface.</h3>
+            <p>
+              Most local businesses are scattered across five different tools. CyberCheck consolidates
+              everything into one profile that powers every customer touchpoint automatically.
+            </p>
+
+            <div class="feature-list">
+              <span>Businesses update once — it syncs everywhere</span>
+              <span>Tourists find accurate, live information every time</span>
+              <span>Every booking, scan, and review feeds back into the same system</span>
+              <span>AI, analytics, and automation run off real structured data</span>
+              <span>Gulf Coast Radar and Trip Swipe surface the right businesses at the right time</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="audiences">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">Two audiences</div>
+          <h2>The homepage has to speak to both sides.</h2>
+          <p>
+            This is where most marketplace ideas mess up. The tourist side must feel useful.
+            The business side must feel profitable.
+          </p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card">
+            <h3>For visitors</h3>
+            <p>
+              Gulf Coastal Hub helps people find what to eat, what to do, where to go,
+              what is happening tonight, and what they can book while they are on the coast.
+            </p>
+
+            <div class="feature-list">
+              <span>Search restaurants, events, happy hour, live music, and activities</span>
+              <span>Swipe places and save favorites</span>
+              <span>Build a trip around food, fun, rentals, shows, and services</span>
+              <span>Get directions, menus, booking links, and local recommendations</span>
+            </div>
+          </article>
+
+          <article class="audience-card">
+            <h3>For businesses</h3>
+            <p>
+              CyberCheck gives businesses a smart profile and tools to get found,
+              take bookings, update offers, collect reviews, send SMS, and track results.
+            </p>
+
+            <div class="feature-list">
+              <span>Get a profile built for search, swipe, booking, and QR menus</span>
+              <span>Promote menus, events, specials, services, inventory, and packages</span>
+              <span>Capture leads, bookings, calls, reviews, and loyalty signups</span>
+              <span>Use structured data for AI, analytics, automation, and future integrations</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>This homepage connects the whole story.</h2>
+            <p>
+              Gulf Coast Radar is the discovery layer. Trip Swipe is the personalization layer.
+              CyberCheck is the business data and tools layer. Together, they create one connected local tourism and business platform.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="#pages">Explore Pages</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <div>© 2026 CyberCheck Inc. &nbsp;·&nbsp; <a href="https://gulfcoastalhub.com/" style="color:inherit;">gulfcoastalhub.com</a> &nbsp;·&nbsp; <a href="https://gulfcoastradar.com/" style="color:inherit;">gulfcoastradar.com</a> &nbsp;·&nbsp; <a href="https://cybercheckinc.com/" style="color:inherit;">cybercheckinc.com</a> &nbsp;·&nbsp; <a href="mailto:info@cybercheckinc.com" style="color:inherit;">info@cybercheckinc.com</a> &nbsp;·&nbsp; (205) 810-4950</div>
+        <div style="margin-top:4px;font-size:13px;"><a href="mailto:info@gulfcoastalhub.com" style="color:inherit;">info@gulfcoastalhub.com</a> &nbsp;·&nbsp; <a href="mailto:hello@gulfcoastradar.com" style="color:inherit;">hello@gulfcoastradar.com</a> &nbsp;·&nbsp; <a href="mailto:info@cybercheckinc.com" style="color:inherit;">info@cybercheckinc.com</a></div>
+        <div style="margin-top:6px;font-size:13px;"><a href="https://gulfcoastalhub.com/privacy" style="color:inherit;">Privacy Policy</a> &nbsp;·&nbsp; <a href="https://gulfcoastalhub.com/terms" style="color:inherit;">Terms of Service</a></div>
+        <div style="margin-top:6px;font-size:11px;opacity:0.5;">SMS: Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out or HELP for help.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#pages">Pages</a>
+        <a href="#flow">Flow</a>
+        <a href="#data">Data</a>
+        <a href="#audiences">Audiences</a>
+      </div>
+    </div>
+  </footer>
+<script>
+  // Dropdown
+  const toggle = document.querySelector('.dropdown-toggle');
+  const menu = document.querySelector('.dropdown-menu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      menu.classList.toggle('open');
+    });
+    document.addEventListener('click', function() {
+      menu.classList.remove('open');
+    });
+  }
+
+  // Mobile menu
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileMenuClose');
+  if (mobileBtn) mobileBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+  if (mobileClose) mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  if (mobileMenu) mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+</script>
+
+    <div class="pnav-overlay" id="pnavOverlay">
+      <div class="pnav-close" id="pnavClose">✕</div>
+      <div class="pnav-title">Pages</div>
+      <a href="gulf-coastal-hub-homepage.html"><span class="ni">🏠</span> Home Hub</a>
+      <a href="gulf-coast-radar-trip-swipe-sales-page.html"><span class="ni">🌊</span> GCR / Trip Swipe</a>
+      <a href="restaurant-qr-platform-sales-page.html"><span class="ni">🍽️</span> Restaurant QR Platform</a>
+      <a href="cybercheck_restaurant_sales_page%202.html"><span class="ni">🍽️</span> Restaurant (Original)</a>
+      <a href="cybercheck_sales_page.html"><span class="ni">🚀</span> CyberCheck Main</a>
+      <a href="structured-data-engine-cybercheck-gcr.html"><span class="ni">📊</span> Structured Data</a>
+      <a href="restaurant-profile-gulf-coast-radar.html"><span class="ni">🏪</span> Restaurant Profile</a>
+      <a href="fishing-charter-profile-gulf-coast-radar.html"><span class="ni">🎣</span> Fishing Charter</a>
+      <a href="artist-profile-cybercheck-page.html"><span class="ni">🎵</span> Artist Profile</a>
+      <a href="photographer-profile-gulf-coast-radar.html"><span class="ni">📸</span> Photographer</a>
+      <a href="rental-business-profile-gulf-coast-radar.html"><span class="ni">🚗</span> Rental Business</a>
+      <a href="service-business-profile-gulf-coast-radar.html"><span class="ni">🔧</span> Service Business</a>
+      <a href="booking-platform-cybercheck-gulf-coast-radar.html"><span class="ni">📅</span> Booking Platform</a>
+    </div>
+
+
+  <script>
+  (function(){
+    var overlay = document.getElementById('pnavOverlay');
+    var close = document.getElementById('pnavClose');
+    if(close) close.onclick = function(){ overlay.classList.remove('open'); };
+    if(overlay) overlay.querySelectorAll('a').forEach(function(a){
+      a.onclick = function(){ overlay.classList.remove('open'); };
+    });
+  })();
+  </script>
+
+</body>
+</html>

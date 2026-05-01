@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Structured Data Engine | CyberCheck + Gulf Coast Radar</title>
+  <meta name="description" content="A sales and explanation page for the CyberCheck structured data engine that powers business profiles, Gulf Coast Radar, Trip Swipe, AI concierge, booking, QR menus, reviews, loyalty, and automation." />
+
+  <style>
+    :root {
+      --bg: #040d19;
+      --bg2: #071525;
+      --card: rgba(255,255,255,0.078);
+      --border: rgba(255,255,255,0.14);
+      --text: #ffffff;
+      --muted: #b8c5d8;
+      --blue: #149ad6;
+      --teal: #00b8c8;
+      --purple: #7657ff;
+      --pink: #d84fc7;
+      --orange: #f26a21;
+      --gold: #ffc857;
+      --green: #39d98a;
+      --red: #ff5b6e;
+      --shadow: 0 28px 80px rgba(0,0,0,0.42);
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(20,154,214,0.22), transparent 30%),
+        radial-gradient(circle at 80% 6%, rgba(118,87,255,0.20), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(242,106,33,0.13), transparent 32%),
+        linear-gradient(180deg, #040d19 0%, #071525 46%, #030912 100%);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--max), calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(4,13,25,0.08), rgba(4,13,25,0.97)),
+        url("https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=2200&q=80");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.28;
+    }
+
+    .page-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(4,13,25,0.96), rgba(4,13,25,0.36), rgba(4,13,25,0.96)),
+        radial-gradient(circle at 50% 34%, rgba(20,154,214,0.14), transparent 36%);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(4, 13, 25, 0.74);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 18px 42px rgba(20,154,214,0.34);
+      font-size: 24px;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .nav-links a:hover { color: white; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 950;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.22s ease;
+      white-space: nowrap;
+      text-align: center;
+      font: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--orange));
+      color: white;
+      box-shadow: 0 18px 44px rgba(20,154,214,0.32);
+    }
+
+    .btn-primary:hover, .btn-secondary:hover { transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.16);
+      color: white;
+    }
+
+    .hero {
+      padding: 78px 0 58px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.03fr 0.97fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: #dce7ff;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(46px, 7vw, 88px);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      margin-bottom: 24px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, white, #72e8ff, #8c74ff, #ff8a3d);
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: #dce5f5;
+      font-size: clamp(18px, 2vw, 23px);
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .data-card {
+      border-radius: 38px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .data-top {
+      padding: 24px;
+      background:
+        linear-gradient(135deg, rgba(20,154,214,0.25), rgba(118,87,255,0.18), rgba(242,106,33,0.12)),
+        rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .data-top h3 {
+      font-size: 30px;
+      letter-spacing: -0.04em;
+      margin-bottom: 6px;
+    }
+
+    .data-top p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .schema-preview {
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .schema-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(0,0,0,0.20);
+      border: 1px solid rgba(255,255,255,0.09);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+    }
+
+    .schema-key {
+      color: #88dfff;
+      font-weight: 900;
+    }
+
+    .schema-value {
+      color: #e8effb;
+    }
+
+    .schema-value span {
+      color: var(--green);
+    }
+
+    section { padding: 70px 0; }
+
+    .section-head {
+      max-width: 880px;
+      margin-bottom: 30px;
+    }
+
+    .section-head.center {
+      text-align: center;
+      margin-inline: auto;
+    }
+
+    .kicker {
+      color: #88dfff;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 950;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.04;
+      letter-spacing: -0.05em;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .panel {
+      border-radius: 30px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+
+    .panel-pad { padding: 28px; }
+
+    .panel h3 {
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 12px;
+      color: #e4edf9;
+      font-weight: 800;
+    }
+
+    .feature-list span::before {
+      content: "✓";
+      color: var(--green);
+      margin-right: 9px;
+      font-weight: 950;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .flow-card {
+      padding: 24px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.12);
+      min-height: 235px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flow-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--orange));
+      font-weight: 950;
+      margin-bottom: 18px;
+    }
+
+    .flow-card h3 {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .flow-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .table-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .table-card {
+      padding: 22px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.12);
+      min-height: 210px;
+    }
+
+    .table-card .icon {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .table-card b {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .table-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .data-flow {
+      display: grid;
+      gap: 14px;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .flow-label {
+      font-weight: 950;
+      color: white;
+    }
+
+    .flow-text {
+      color: var(--muted);
+    }
+
+    .output-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .output-card {
+      padding: 24px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .output-card .icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .output-card b {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .output-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .code-box {
+      background: rgba(0,0,0,0.32);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 24px;
+      padding: 22px;
+      overflow: auto;
+    }
+
+    pre {
+      color: #dce7ff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .field-card {
+      padding: 20px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .field-card b {
+      color: #fff;
+      display: block;
+      margin-bottom: 7px;
+      font-size: 17px;
+    }
+
+    .field-card span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cta {
+      padding: 48px;
+      border-radius: 36px;
+      background:
+        linear-gradient(135deg, rgba(20,154,214,0.30), rgba(118,87,255,0.22), rgba(242,106,33,0.18)),
+        rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta h2 { margin-bottom: 8px; }
+
+    .cta p {
+      color: #dce5f5;
+      font-size: 18px;
+    }
+
+    footer {
+      padding: 42px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid, .split-grid, .content-grid, .cta {
+        grid-template-columns: 1fr;
+      }
+
+      .flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .table-grid, .output-grid, .field-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links, .nav .btn {
+        display: none;
+      }
+
+      .brand { font-size: 14px; }
+
+      .container { width: min(100% - 28px, var(--max)); }
+
+      .hero { padding-top: 46px; }
+
+      .hero h1 { font-size: 48px; }
+
+      section { padding: 52px 0; }
+
+      .flow, .table-grid, .output-grid, .field-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .schema-row, .flow-row {
+        grid-template-columns: 1fr;
+      }
+
+      .cta { padding: 30px; }
+
+      .cta .btn, .btn { width: 100%; }
+    }
+  
+    /* ── page nav dropdown ── */
+    .pnav-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: white;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .pnav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4,16,29,0.97);
+      z-index: 999;
+      padding: 24px;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pnav-overlay.open { display: flex; }
+    .pnav-close {
+      align-self: flex-end;
+      font-size: 30px;
+      cursor: pointer;
+      color: rgba(255,255,255,0.5);
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .pnav-overlay a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: white !important;
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .pnav-overlay a:hover { background: rgba(255,255,255,0.12); }
+    .pnav-overlay a .ni { font-size: 22px; min-width: 28px; text-align: center; }
+    .pnav-title {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      padding: 8px 4px 4px;
+    }
+
+  
+    .pnav-btn { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: white; font-size: 22px; cursor: pointer; flex-shrink: 0; }
+  </style>
+</head>
+
+<body>
+  <div class="page-bg"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <div class="brand-logo">🧬</div>
+        <div>
+          Structured Data
+          <small>CyberCheck Engine</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#what">What It Is</a>
+        <a href="#tables">Data Tables</a>
+        <a href="#outputs">Outputs</a>
+        <a href="#ai">AI Layer</a>
+        <a href="#schema">Schema</a>
+      </nav>
+
+      <a class="btn btn-primary" href="#schema">View Schema</a>
+    <button class="pnav-btn" id="pnavBtn">☰</button>
+    </div>
+  </header>
+
+  <div class="pnav-overlay" id="pnavOverlay">
+    <div class="pnav-close" id="pnavClose">✕</div>
+    <div class="pnav-title">All Pages</div>
+    <a href="gulf-coastal-hub-homepage.html"><span class="ni">🏠</span> Home</a>
+    <a href="gulf-coast-radar-trip-swipe-sales-page.html"><span class="ni">🌊</span> Gulf Coast Radar</a>
+    <a href="gulf-coast-radar-trip-swipe-sales-page.html"><span class="ni">💜</span> Trip Swipe</a>
+    <a href="booking-platform-cybercheck-gulf-coast-radar.html"><span class="ni">📅</span> Booking Platform</a>
+    <a href="structured-data-engine-cybercheck-gcr.html"><span class="ni">🧬</span> Structured Data</a>
+    <a href="cybercheck_restaurant_sales_page 2.html"><span class="ni">🍽️</span> Restaurants</a>
+    <a href="artist-profile-cybercheck-page.html"><span class="ni">🎤</span> Artists</a>
+    <a href="fishing-charter-profile-gulf-coast-radar.html"><span class="ni">🎣</span> Fishing Charters</a>
+    <a href="photographer-profile-gulf-coast-radar.html"><span class="ni">📸</span> Photographers</a>
+    <a href="rental-business-profile-gulf-coast-radar.html"><span class="ni">🏖️</span> Rentals</a>
+    <a href="service-business-profile-gulf-coast-radar.html"><span class="ni">🛠️</span> Services</a>
+    <a href="restaurant-profile-gulf-coast-radar.html"><span class="ni">⭐</span> Live Profile Example</a>
+    <a href="cybercheck_sales_page.html"><span class="ni">📲</span> CyberCheck Platform</a>
+  </div>
+
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">One database • many pages • AI ready</div>
+          <h1>The structured data engine behind <span class="gradient">CyberCheck, Gulf Coast Radar, and Trip Swipe.</span></h1>
+          <p>
+            Businesses enter information once. That same data powers public profiles, QR menus, search results,
+            booking pages, AI concierge answers, reviews, loyalty, Trip Swipe cards, and automations.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#what">Explain the Engine</a>
+            <a class="btn btn-secondary" href="#schema">See Example Data</a>
+          </div>
+
+          <div class="trust-row">
+            <span class="trust-pill">🧱 Modular data tables</span>
+            <span class="trust-pill">🔁 Reusable across pages</span>
+            <span class="trust-pill">🤖 AI-ready context</span>
+            <span class="trust-pill">📲 QR + booking + SMS</span>
+          </div>
+        </div>
+
+        <div class="data-card">
+          <div class="data-top">
+            <h3>Business Record</h3>
+            <p>One structured profile can power every surface.</p>
+          </div>
+
+          <div class="schema-preview">
+            <div class="schema-row">
+              <div class="schema-key">business.name</div>
+              <div class="schema-value">"Cobalt The Restaurant"</div>
+            </div>
+            <div class="schema-row">
+              <div class="schema-key">categories</div>
+              <div class="schema-value">["restaurant", "waterfront", <span>"seafood"</span>]</div>
+            </div>
+            <div class="schema-row">
+              <div class="schema-key">menu_items</div>
+              <div class="schema-value">name, price, description, section, image_url</div>
+            </div>
+            <div class="schema-row">
+              <div class="schema-key">events</div>
+              <div class="schema-value">artist, date, start_time, venue, source</div>
+            </div>
+            <div class="schema-row">
+              <div class="schema-key">booking</div>
+              <div class="schema-value">services, availability, deposits, policies</div>
+            </div>
+            <div class="schema-row">
+              <div class="schema-key">ai_context</div>
+              <div class="schema-value">verified facts used by the concierge</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="what">
+      <div class="container split-grid">
+        <div class="panel">
+          <div class="panel-pad">
+            <div class="kicker">What it is</div>
+            <h3>Structured data is the foundation. The page designs are just outputs.</h3>
+            <p>
+              A normal website hardcodes content into pages. CyberCheck stores business information in organized fields:
+              hours, menus, specials, events, services, prices, photos, booking rules, reviews, locations, and more.
+            </p>
+            <p>
+              Once the data is structured, it can be reused anywhere without rebuilding the business from scratch.
+            </p>
+
+            <div class="feature-list">
+              <span>One business record can power multiple page layouts</span>
+              <span>The same data can be searchable, filterable, bookable, and AI-readable</span>
+              <span>Businesses update information once instead of editing five different platforms</span>
+              <span>Every industry can have its own modules without breaking the core system</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-pad">
+            <div class="kicker">Why it matters</div>
+            <h3>This is the part competitors usually do not build correctly.</h3>
+            <p>
+              Most local platforms are just directories. They store a name, phone number, website, and maybe a description.
+              That is not enough for AI, booking, real-time search, menus, events, loyalty, reviews, and personalization.
+            </p>
+            <p>
+              The real product is not just a profile page. The real product is the business data layer.
+            </p>
+
+            <div class="feature-list">
+              <span>Search can answer specific questions like “who has crab legs?”</span>
+              <span>AI can answer from verified facts instead of guessing</span>
+              <span>Booking can understand services, durations, deposits, and availability</span>
+              <span>Trip Swipe can personalize recommendations from actual structured attributes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">How the engine works</div>
+          <h2>Enter once. Power everything.</h2>
+          <p>
+            The same business information flows through CyberCheck into Gulf Coast Radar, Trip Swipe,
+            QR menus, booking, AI concierge, reviews, loyalty, and analytics.
+          </p>
+        </div>
+
+        <div class="flow">
+          <article class="flow-card">
+            <div class="flow-number">1</div>
+            <h3>Business enters data</h3>
+            <p>Profile, menu, services, events, photos, hours, specials, availability, policies, and pricing.</p>
+          </article>
+
+          <article class="flow-card">
+            <div class="flow-number">2</div>
+            <h3>CyberCheck stores it</h3>
+            <p>Data is saved in structured tables instead of buried inside a static web page.</p>
+          </article>
+
+          <article class="flow-card">
+            <div class="flow-number">3</div>
+            <h3>Modules use it</h3>
+            <p>Booking, QR menus, reviews, SMS, loyalty, analytics, and profile pages all read the same source.</p>
+          </article>
+
+          <article class="flow-card">
+            <div class="flow-number">4</div>
+            <h3>GCR displays it</h3>
+            <p>Search, filters, business profiles, live music, specials, menus, and activities use the structured data.</p>
+          </article>
+
+          <article class="flow-card">
+            <div class="flow-number">5</div>
+            <h3>AI answers from it</h3>
+            <p>The AI concierge pulls from verified business facts and avoids making up local information.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tables">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">Core tables</div>
+          <h2>The database needs to be modular.</h2>
+          <p>
+            Every feature should have its own table or module. That keeps the system clean, scalable, and easy to expand by industry.
+          </p>
+        </div>
+
+        <div class="table-grid">
+          <article class="table-card">
+            <div class="icon">🏢</div>
+            <b>businesses</b>
+            <p>Name, slug, category, description, address, phone, website, hours, logo, hero image, verification status.</p>
+          </article>
+
+          <article class="table-card">
+            <div class="icon">🍽️</div>
+            <b>menu_items</b>
+            <p>Restaurant, section, item name, description, price, tags, photo, dietary flags, availability.</p>
+          </article>
+
+          <article class="table-card">
+            <div class="icon">🎵</div>
+            <b>events</b>
+            <p>Venue, artist, title, date, time, recurring rules, ticket link, image, source, verification status.</p>
+          </article>
+
+          <article class="table-card">
+            <div class="icon">💸</div>
+            <b>specials</b>
+            <p>Happy hour, daily special, date range, day of week, start/end time, description, price, rules.</p>
+          </article>
+
+          <article class="table-card">
+            <div class="icon">📅</div>
+            <b>bookings</b>
+            <p>Customer, business, service, time, date, deposit, status, notes, source, referral, payment ID.</p>
+          </article>
+
+          <article class="table-card">
+            <div class="icon">🛠️</div>
+            <b>services</b>
+            <p>Service name, duration, price, description, category, required intake fields, availability rules.</p>
+          </article>
+
+          <article class="table-card">
+            <div class="icon">🏖️</div>
+            <b>rental_items</b>
+            <p>Item name, category, daily rate, weekly rate, deposit, inventory count, delivery options, photos.</p>
+          </article>
+
+          <article class="table-card">
+            <div class="icon">⭐</div>
+            <b>reviews</b>
+            <p>Rating, text, photos, visit signal, booking ID, QR scan ID, reviewer, business, moderation status.</p>
+          </article>
+
+          <article class="table-card">
+            <div class="icon">📲</div>
+            <b>qr_codes</b>
+            <p>QR source, business, table/location, partner ID, campaign, scan count, attribution rules.</p>
+          </article>
+
+          <article class="table-card">
+            <div class="icon">👤</div>
+            <b>tourist_profiles</b>
+            <p>Phone/email identity, saves, preferences, swipes, trip dates, group type, budget, favorites.</p>
+          </article>
+
+          <article class="table-card">
+            <div class="icon">🧠</div>
+            <b>business_embeddings</b>
+            <p>AI-readable chunks of verified data for menus, specials, events, policies, profiles, and booking rules.</p>
+          </article>
+
+          <article class="table-card">
+            <div class="icon">📊</div>
+            <b>analytics</b>
+            <p>Views, clicks, calls, saves, scans, bookings, referrals, source attribution, conversions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="outputs">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">What the data powers</div>
+          <h2>One source can create many customer experiences.</h2>
+          <p>
+            The same structured records can power completely different frontends without duplicating content.
+          </p>
+        </div>
+
+        <div class="output-grid">
+          <article class="output-card">
+            <div class="icon">🌊</div>
+            <b>Gulf Coast Radar</b>
+            <p>Search, filters, restaurant profiles, events, live music, happy hour, menus, activities, and local discovery.</p>
+          </article>
+
+          <article class="output-card">
+            <div class="icon">💜</div>
+            <b>Trip Swipe</b>
+            <p>Swipe cards use business photos, tags, location, category, ratings, pricing, and saved preferences.</p>
+          </article>
+
+          <article class="output-card">
+            <div class="icon">📲</div>
+            <b>QR Menus</b>
+            <p>Restaurant menu items, specials, drinks, happy hour, and event data show up from one QR destination.</p>
+          </article>
+
+          <article class="output-card">
+            <div class="icon">📅</div>
+            <b>Booking Pages</b>
+            <p>Services, packages, inventory, deposits, availability, forms, and policies all come from structured records.</p>
+          </article>
+
+          <article class="output-card">
+            <div class="icon">🤖</div>
+            <b>AI Concierge</b>
+            <p>AI answers questions from verified data: open hours, menu items, activities, bookings, and trip planning.</p>
+          </article>
+
+          <article class="output-card">
+            <div class="icon">⭐</div>
+            <b>Reviews</b>
+            <p>Reviews can be tied to bookings, QR scans, visits, receipts, or customer interactions.</p>
+          </article>
+
+          <article class="output-card">
+            <div class="icon">💬</div>
+            <b>SMS Updates</b>
+            <p>Daily update links, booking confirmations, specials, loyalty offers, reminders, and review prompts.</p>
+          </article>
+
+          <article class="output-card">
+            <div class="icon">📈</div>
+            <b>Analytics</b>
+            <p>Track scans, searches, saves, profile views, clicks, calls, booking sources, and conversion rates.</p>
+          </article>
+
+          <article class="output-card">
+            <div class="icon">🔌</div>
+            <b>API / App Store</b>
+            <p>Future modules and third-party tools can connect to the same business data through controlled APIs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai">
+      <div class="container content-grid">
+        <div class="panel">
+          <div class="panel-pad">
+            <div class="kicker">AI-ready structure</div>
+            <h3>The AI should not guess. It should retrieve verified data.</h3>
+            <p>
+              AI only becomes useful for local tourism if it can answer from accurate local facts:
+              menus, prices, hours, availability, events, policies, location, and verified business details.
+            </p>
+
+            <div class="data-flow">
+              <div class="flow-row">
+                <div class="flow-label">User asks</div>
+                <div class="flow-text">“Where has live music tonight and seafood near me?”</div>
+              </div>
+
+              <div class="flow-row">
+                <div class="flow-label">System searches</div>
+                <div class="flow-text">Events, menus, tags, distance, hours, open status, and business categories.</div>
+              </div>
+
+              <div class="flow-row">
+                <div class="flow-label">AI responds</div>
+                <div class="flow-text">Only with businesses and events backed by verified structured records.</div>
+              </div>
+
+              <div class="flow-row">
+                <div class="flow-label">User acts</div>
+                <div class="flow-text">Save to trip, book, call, get directions, view menu, or share with group.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-pad">
+            <div class="kicker">Why this is defensible</div>
+            <h3>Better data creates better answers.</h3>
+            <p>
+              Big AI models do not automatically know what a restaurant’s special is tonight,
+              whether a charter has availability, or which musician is playing at 7 PM.
+              Your advantage is local structured data that is fresh, searchable, and connected to action.
+            </p>
+
+            <div class="feature-list">
+              <span>AI can answer based on verified business records</span>
+              <span>Search can rank by real-time details, not just SEO</span>
+              <span>Bookings and reviews create feedback loops</span>
+              <span>Businesses control their own data from one dashboard or SMS update link</span>
+              <span>The same data becomes useful across multiple products</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="schema">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Example schema</div>
+          <h2>Restaurant structured data example.</h2>
+          <p>
+            This is the kind of format the system should store behind the scenes.
+            It is not just text on a page. It is machine-readable business data.
+          </p>
+        </div>
+
+        <div class="code-box">
+<pre>{
+  "business": {
+    "id": "biz_001",
+    "slug": "cobalt-the-restaurant",
+    "name": "Cobalt The Restaurant",
+    "entity_type": "business",
+    "entity_subtype": "restaurant",
+    "city": "Orange Beach",
+    "state": "AL",
+    "phone": "(251) 923-5300",
+    "address_line_1": "28099 Perdido Beach Blvd",
+    "website_url": "https://example.com",
+    "directions_url": "https://maps.google.com/...",
+    "hero_image_url": "https://example.com/hero.jpg",
+    "verified": true,
+    "tags": ["waterfront", "seafood", "happy_hour", "live_music", "family_friendly"]
+  },
+  "hours": [
+    {
+      "day": "Monday",
+      "open": "11:00",
+      "close": "22:00",
+      "is_closed": false
+    }
+  ],
+  "menu_sections": [
+    {
+      "name": "Appetizers",
+      "items": [
+        {
+          "name": "Crab Claws",
+          "description": "Local crab claws served fried or sautéed.",
+          "price": 22,
+          "image_url": "https://example.com/crab-claws.jpg",
+          "tags": ["seafood", "shareable"]
+        }
+      ]
+    }
+  ],
+  "specials": [
+    {
+      "title": "Happy Hour",
+      "description": "$5 house cocktails and select appetizers.",
+      "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "start_time": "15:00",
+      "end_time": "18:00"
+    }
+  ],
+  "events": [
+    {
+      "title": "Live Acoustic Music",
+      "artist_name": "Local Artist",
+      "date": "2026-04-24",
+      "start_time": "18:00",
+      "end_time": "21:00"
+    }
+  ],
+  "booking": {
+    "accepts_reservations": true,
+    "booking_url": "https://example.com/reserve",
+    "deposit_required": false,
+    "party_size_max": 12
+  },
+  "ai_context": {
+    "last_verified_at": "2026-04-30T12:00:00Z",
+    "source": "business_dashboard",
+    "allowed_for_ai_answers": true
+  }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="fields">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">Important fields</div>
+          <h2>The fields are what make the platform powerful.</h2>
+          <p>
+            These fields allow search, filters, AI, booking, SMS, QR, reviews, and analytics to work off the same foundation.
+          </p>
+        </div>
+
+        <div class="field-grid">
+          <article class="field-card">
+            <b>slug</b>
+            <span>Clean public URL and API lookup key.</span>
+          </article>
+
+          <article class="field-card">
+            <b>entity_subtype</b>
+            <span>Restaurant, artist, rental, photographer, charter, service, activity.</span>
+          </article>
+
+          <article class="field-card">
+            <b>tags</b>
+            <span>Search/filter logic like waterfront, kid-friendly, live music, open late.</span>
+          </article>
+
+          <article class="field-card">
+            <b>hero_image_url</b>
+            <span>Main visual used across GCR, Trip Swipe, and profile pages.</span>
+          </article>
+
+          <article class="field-card">
+            <b>source</b>
+            <span>Tracks whether data came from admin, business owner, SMS link, scrape, or API.</span>
+          </article>
+
+          <article class="field-card">
+            <b>last_verified_at</b>
+            <span>Shows freshness and tells AI whether the information is current enough.</span>
+          </article>
+
+          <article class="field-card">
+            <b>booking_rules</b>
+            <span>Duration, buffers, deposits, group size, capacity, and cancellation policies.</span>
+          </article>
+
+          <article class="field-card">
+            <b>geo/location</b>
+            <span>Distance sorting, “near me,” directions, itinerary planning, and map results.</span>
+          </article>
+
+          <article class="field-card">
+            <b>ai_context</b>
+            <span>Controls what data the AI is allowed to use when answering customers.</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>The structured data engine is the real platform.</h2>
+            <p>
+              Gulf Coast Radar is the discovery layer. Trip Swipe is the personalization layer.
+              CyberCheck is the structured data layer that makes profiles, bookings, QR menus, AI, reviews, loyalty, and automation work together.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="#schema">View Schema</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <div>© 2026 CyberCheck Inc. &nbsp;·&nbsp; <a href="https://gulfcoastalhub.com/" style="color:inherit;">gulfcoastalhub.com</a> &nbsp;·&nbsp; <a href="mailto:info@cybercheckinc.com" style="color:inherit;">info@cybercheckinc.com</a> &nbsp;·&nbsp; (205) 810-4950</div>
+        <div style="margin-top:6px;font-size:13px;"><a href="https://gulfcoastalhub.com/privacy" style="color:inherit;">Privacy Policy</a> &nbsp;·&nbsp; <a href="https://gulfcoastalhub.com/terms" style="color:inherit;">Terms of Service</a></div>
+        <div style="margin-top:6px;font-size:11px;opacity:0.5;">SMS: Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out or HELP for help.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#what">What It Is</a>
+        <a href="#tables">Data Tables</a>
+        <a href="#outputs">Outputs</a>
+        <a href="#ai">AI Layer</a>
+        <a href="#schema">Schema</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  (function(){
+    var btn = document.getElementById('pnavBtn');
+    var overlay = document.getElementById('pnavOverlay');
+    var close = document.getElementById('pnavClose');
+    if(btn) btn.onclick = function(){ overlay.classList.add('open'); };
+    if(close) close.onclick = function(){ overlay.classList.remove('open'); };
+    if(overlay) overlay.querySelectorAll('a').forEach(function(a){
+      a.onclick = function(){ overlay.classList.remove('open'); };
+    });
+  })();
+</script>
+
+</body>
+</html>

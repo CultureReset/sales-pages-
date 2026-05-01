@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberCheck — Sales Page</title>
+  <style>
+    :root{
+      --bg:#07110d;
+      --bg2:#0b1712;
+      --panel:#0f1f18;
+      --panel2:#13271f;
+      --line:#1f4234;
+      --text:#f4f7f5;
+      --muted:#a7bbb0;
+      --green:#48f28b;
+      --green2:#1fc86a;
+      --blue:#4fc3ff;
+      --purple:#9a6cff;
+      --gold:#ffca5f;
+      --danger:#ff6f6f;
+      --shadow:0 20px 60px rgba(0,0,0,.35);
+      --radius:22px;
+      --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(72,242,139,.12), transparent 26%),
+        radial-gradient(circle at top left, rgba(79,195,255,.08), transparent 22%),
+        linear-gradient(180deg,var(--bg),#050b08 100%);
+      line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max);margin:0 auto;padding:0 20px}
+    .nav{
+      position:sticky;top:0;z-index:20;
+      background:rgba(5,11,8,.75);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{
+      max-width:var(--max);margin:0 auto;padding:16px 20px;
+      display:flex;align-items:center;justify-content:space-between;gap:18px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.2px}
+    .logo{
+      width:42px;height:42px;border-radius:12px;
+      background:linear-gradient(135deg,var(--green),#0d7f42);
+      display:grid;place-items:center;color:#04120a;font-weight:900;
+      box-shadow:0 10px 30px rgba(72,242,139,.22);
+    }
+    .brand b{color:var(--green)}
+    .nav-links{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+    .nav-links a:hover{color:var(--text)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      min-height:52px;padding:0 22px;border-radius:16px;border:1px solid transparent;
+      font-weight:800;letter-spacing:.2px;transition:.2s ease;cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{
+      background:linear-gradient(135deg,var(--green),var(--green2));
+      color:#04120a;box-shadow:0 14px 35px rgba(72,242,139,.25);
+    }
+    .btn-secondary{
+      background:rgba(255,255,255,.02);border-color:var(--line);color:var(--text);
+    }
+    .hero{padding:74px 0 34px}
+    .hero-grid{
+      display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 14px;border-radius:999px;background:rgba(72,242,139,.08);
+      border:1px solid rgba(72,242,139,.18);color:var(--green);font-weight:700;font-size:13px;
+      margin-bottom:18px;
+    }
+    h1{
+      margin:0 0 16px;font-size:clamp(40px,7vw,76px);line-height:.96;letter-spacing:-1.8px;
+    }
+    h1 .accent{color:var(--green)}
+    .sub{
+      max-width:760px;font-size:20px;color:var(--muted);margin-bottom:28px;
+    }
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:24px}
+    .mini-points{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;
+    }
+    .mini-card{
+      background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015));
+      border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);
+    }
+    .mini-card strong{display:block;margin-bottom:8px;font-size:14px;color:var(--green)}
+    .mini-card span{color:var(--muted);font-size:14px}
+    .device{
+      background:linear-gradient(180deg,#101d17,#09100d);
+      border:1px solid rgba(255,255,255,.08);border-radius:34px;padding:18px;
+      box-shadow:var(--shadow);position:relative;overflow:hidden;
+    }
+    .device:before{
+      content:"";position:absolute;inset:-20% auto auto -20%;width:220px;height:220px;
+      background:radial-gradient(circle,rgba(72,242,139,.18),transparent 70%);
+      pointer-events:none;
+    }
+    .screen{
+      background:linear-gradient(180deg,#07110d,#0d1b15);
+      border:1px solid rgba(255,255,255,.06);border-radius:28px;overflow:hidden;
+    }
+    .screen-top{
+      padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.05);
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .status-pill{
+      display:inline-flex;align-items:center;gap:8px;background:rgba(72,242,139,.12);
+      color:var(--green);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:800;
+    }
+    .hero-card{
+      padding:20px;
+      display:grid;gap:14px;
+    }
+    .mock-hero{
+      min-height:160px;border-radius:24px;padding:20px;
+      background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(72,242,139,.08)),
+                 linear-gradient(135deg,#12251d,#09130f);
+      border:1px solid rgba(255,255,255,.06);
+      display:flex;flex-direction:column;justify-content:flex-end;
+    }
+    .mock-hero h3{margin:0;font-size:30px}
+    .mock-hero p{margin:4px 0 0;color:#dcebe3}
+    .grid-buttons{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+    }
+    .grid-buttons div,.block{
+      background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+      border-radius:18px;padding:16px;
+    }
+    .grid-buttons b,.block b{display:block}
+    .grid-buttons span,.block span{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+    .banner{
+      background:linear-gradient(135deg,rgba(255,202,95,.18),rgba(255,202,95,.05));
+      border:1px solid rgba(255,202,95,.28);
+      padding:16px 18px;border-radius:18px;display:flex;justify-content:space-between;gap:12px;align-items:center;
+    }
+    .section{padding:34px 0}
+    .section-head{max-width:860px;margin-bottom:22px}
+    .kicker{color:var(--green);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    h2{font-size:clamp(30px,5vw,52px);line-height:1.02;letter-spacing:-1px;margin:10px 0 12px}
+    .lead{color:var(--muted);font-size:18px;max-width:840px}
+    .problem-solution{
+      display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;
+    }
+    .panel{
+      background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015));
+      border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);
+    }
+    .panel h3{margin:0 0 12px;font-size:28px}
+    .problem{border-color:rgba(255,111,111,.22)}
+    .problem h3{color:#ffd2d2}
+    .solution{border-color:rgba(72,242,139,.22)}
+    ul.clean{padding:0;margin:0;list-style:none;display:grid;gap:12px}
+    ul.clean li{
+      display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;color:var(--muted)
+    }
+    ul.clean li i{
+      width:22px;height:22px;border-radius:999px;display:grid;place-items:center;
+      font-style:normal;font-weight:900;font-size:13px;margin-top:1px;
+    }
+    .problem i{background:rgba(255,111,111,.14);color:var(--danger)}
+    .solution i{background:rgba(72,242,139,.14);color:var(--green)}
+    .how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+    .step{
+      background:linear-gradient(180deg,var(--panel),#0a1511);
+      border:1px solid var(--line);border-radius:20px;padding:22px;
+    }
+    .num{
+      width:38px;height:38px;border-radius:12px;background:rgba(72,242,139,.14);
+      display:grid;place-items:center;color:var(--green);font-weight:900;margin-bottom:12px;
+    }
+    .step h4{margin:0 0 8px;font-size:20px}
+    .step p{margin:0;color:var(--muted)}
+    .feature-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+    .feature{
+      background:linear-gradient(180deg,var(--panel2),#0b1512);
+      border:1px solid var(--line);border-radius:20px;padding:20px;
+      min-height:250px;
+    }
+    .icon{
+      width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+      font-size:22px;font-weight:800;margin-bottom:14px;
+    }
+    .f1 .icon{background:rgba(79,195,255,.15);color:var(--blue)}
+    .f2 .icon{background:rgba(72,242,139,.15);color:var(--green)}
+    .f3 .icon{background:rgba(154,108,255,.15);color:var(--purple)}
+    .f4 .icon{background:rgba(255,202,95,.15);color:var(--gold)}
+    .f5 .icon{background:rgba(255,255,255,.08);color:#fff}
+    .feature h4{margin:0 0 10px;font-size:21px}
+    .feature ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:8px}
+    .split{
+      display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch;
+    }
+    .loyalty-card{
+      padding:26px;background:
+        radial-gradient(circle at top right, rgba(154,108,255,.12), transparent 24%),
+        linear-gradient(180deg,#121a18,#09110f);
+      border:1px solid rgba(154,108,255,.22);border-radius:var(--radius);box-shadow:var(--shadow);
+    }
+    .loyalty-card h3{margin:0 0 12px;font-size:32px}
+    .pill-row{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 18px}
+    .pill{
+      padding:10px 14px;border-radius:999px;font-size:13px;font-weight:800;
+      border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)
+    }
+    .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+    .micro{
+      background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+      border-radius:18px;padding:18px;
+    }
+    .micro h4{margin:0 0 10px}
+    .industry-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+    .industry{
+      padding:18px;background:linear-gradient(180deg,var(--panel),#0b1411);
+      border:1px solid var(--line);border-radius:18px;text-align:center;
+    }
+    .industry strong{display:block;margin-top:8px}
+    .industry span{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+    .restaurant{
+      display:grid;grid-template-columns:1fr 1fr;gap:22px;
+    }
+    .rest-box{
+      background:linear-gradient(180deg,#101b17,#0a1411);border:1px solid var(--line);
+      border-radius:var(--radius);padding:24px;
+    }
+    .cta{
+      margin:36px 0 70px;
+      background:
+        radial-gradient(circle at left center, rgba(72,242,139,.12), transparent 22%),
+        linear-gradient(180deg,#0e1b16,#08110d);
+      border:1px solid rgba(72,242,139,.2);border-radius:30px;padding:34px;
+      display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;
+      box-shadow:var(--shadow);
+    }
+    .cta h3{font-size:44px;line-height:.98;margin:0 0 10px}
+    .cta p{margin:0;color:var(--muted);font-size:18px}
+    footer{
+      border-top:1px solid rgba(255,255,255,.06);padding:24px 0 40px;color:var(--muted);font-size:14px;
+    }
+    .footer-grid{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    @media (max-width:1100px){
+      .hero-grid,.split,.cta,.restaurant,.problem-solution{grid-template-columns:1fr}
+      .feature-grid{grid-template-columns:repeat(2,1fr)}
+      .industry-grid{grid-template-columns:repeat(3,1fr)}
+      .how-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:760px){
+      .nav-links{display:none}
+      .mini-points,.feature-grid,.industry-grid,.how-grid,.twocol,.restaurant,.problem-solution{grid-template-columns:1fr}
+      .hero{padding-top:44px}
+      .sub{font-size:18px}
+      h1{letter-spacing:-1px}
+      .cta h3{font-size:34px}
+      .hero-actions .btn{width:100%}
+      .cta .btn{width:100%}
+    }
+  
+    /* ── page nav dropdown ── */
+    .pnav-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: white;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .pnav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4,16,29,0.97);
+      z-index: 999;
+      padding: 24px;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pnav-overlay.open { display: flex; }
+    .pnav-close {
+      align-self: flex-end;
+      font-size: 30px;
+      cursor: pointer;
+      color: rgba(255,255,255,0.5);
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .pnav-overlay a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: white !important;
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .pnav-overlay a:hover { background: rgba(255,255,255,0.12); }
+    .pnav-overlay a .ni { font-size: 22px; min-width: 28px; text-align: center; }
+    .pnav-title {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      padding: 8px 4px 4px;
+    }
+
+  
+    .pnav-btn { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: white; font-size: 22px; cursor: pointer; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <div class="logo">C</div>
+        <div>CYBER<b>CHECK</b></div>
+      </a>
+      <div class="nav-links">
+        <a href="#how">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#loyalty">SMS Loyalty</a>
+        <a href="#industries">Industries</a>
+        <a href="#restaurant">Restaurants</a>
+      </div>
+      <a class="btn btn-primary" href="#demo">Book a Demo</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Smart Page + Built-In SMS Loyalty + Automation</div>
+          <h1>One smart page.<br>One system.<br><span class="accent">More repeat customers.</span></h1>
+          <p class="sub">
+            CyberCheck gives businesses a live customer-facing page plus a ready-to-use SMS loyalty system —
+            already set up, already working, and built to turn one visit into repeat business.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo">Book a Demo</a>
+            <a class="btn btn-secondary" href="#how">See How It Works</a>
+          </div>
+
+          <div class="mini-points">
+            <div class="mini-card">
+              <strong>Update once</strong>
+              <span>Menus, specials, events, services, bookings, and offers update from one place.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Built-in SMS loyalty</strong>
+              <span>No extra texting platform. No Twilio setup for the client. No extra headaches.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Works across industries</strong>
+              <span>Restaurants, salons, home services, sales, venues, musicians, and more.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="device">
+          <div class="screen">
+            <div class="screen-top">
+              <div>
+                <strong>Harbor House Grill & Bar</strong><br>
+                <span style="color:var(--muted);font-size:13px">Live QR page + loyalty capture</span>
+              </div>
+              <div class="status-pill">Open Now • Happy Hour 4–7 PM</div>
+            </div>
+
+            <div class="hero-card">
+              <div class="mock-hero">
+                <h3>Everything your customer needs.</h3>
+                <p>Menu • Live Music • Booking • Reviews • Loyalty</p>
+              </div>
+
+              <div class="grid-buttons">
+                <div><b>View Menu</b><span>Catch of the day, market price, rotating sides, sold-out items.</span></div>
+                <div><b>Live Music</b><span>Artist cards, event schedule, request-a-song only during live sets.</span></div>
+                <div><b>Reservations</b><span>Book, join waitlist, or submit an inquiry.</span></div>
+                <div><b>Loyalty & Offers</b><span>Collect opt-ins and send promos later by text.</span></div>
+              </div>
+
+              <div class="banner">
+                <div>
+                  <b>Today’s Special</b><br>
+                  <span style="color:var(--muted)">Catch of the Day: Grouper • Market Price • Side: Roasted Vegetables</span>
+                </div>
+                <strong>Live Tonight: Jake Miller</strong>
+              </div>
+
+              <div class="block">
+                <b>Built-In SMS Loyalty</b>
+                <span>Customers sign up from the page. Business sends promos, reminders, birthday offers, and repeat-visit campaigns from one dashboard.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Why businesses buy this</div>
+          <h2>Too many tools. Too much manual work. Too many missed customers.</h2>
+          <p class="lead">
+            Most businesses are still juggling a page, a texting platform, booking links, promo posts, reviews,
+            and manual updates across different places. CyberCheck puts the customer-facing page, the automation,
+            and the SMS loyalty system into one offer.
+          </p>
+        </div>
+
+        <div class="problem-solution">
+          <div class="panel problem">
+            <h3>The problem</h3>
+            <ul class="clean">
+              <li><i>×</i><span>Outdated menus, specials, offers, and booking links.</span></li>
+              <li><i>×</i><span>Businesses have to update the same thing in multiple places.</span></li>
+              <li><i>×</i><span>Texting tools feel complicated and require extra setup.</span></li>
+              <li><i>×</i><span>Leads and repeat-customer opportunities slip through the cracks.</span></li>
+              <li><i>×</i><span>Static pages do not react to time, events, schedules, or real activity.</span></li>
+            </ul>
+          </div>
+          <div class="panel solution">
+            <h3>The solution</h3>
+            <ul class="clean">
+              <li><i>✓</i><span>One smart page customers can scan, click, or visit.</span></li>
+              <li><i>✓</i><span>One dashboard where the business updates things once.</span></li>
+              <li><i>✓</i><span>Automation that controls what shows up and when it shows up.</span></li>
+              <li><i>✓</i><span>Built-in SMS loyalty already set up and ready to use.</span></li>
+              <li><i>✓</i><span>A better customer loop: capture, follow up, promote, bring them back.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">How it works</div>
+          <h2>One smart page for customers. One simple system for owners.</h2>
+          <p class="lead">CyberCheck works in four steps. The page handles the front end. Automation and SMS loyalty handle the rest.</p>
+        </div>
+
+        <div class="how-grid">
+          <div class="step">
+            <div class="num">1</div>
+            <h4>Customers scan, tap, or click</h4>
+            <p>Open the page from a QR code, text link, website button, or direct URL.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h4>They see what matters now</h4>
+            <p>Menus, services, bookings, reviews, offers, events, artist pages, and loyalty signup — all from one place.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h4>You update once</h4>
+            <p>Change the menu, special, event, schedule, or offer once inside CyberCheck and the connected experience updates.</p>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <h4>Automation keeps working</h4>
+            <p>Timed content, approvals, opt-ins, promos, reminders, and follow-up continue in the background.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Everything works together</div>
+          <h2>More than a page. More than a texting tool.</h2>
+          <p class="lead">CyberCheck combines the customer-facing experience with the capture, automation, and reactivation system behind it.</p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature f1">
+            <div class="icon">◫</div>
+            <h4>Smart Business Page</h4>
+            <ul>
+              <li>QR-enabled or direct link</li>
+              <li>Menu or services</li>
+              <li>Bookings and forms</li>
+              <li>Reviews and trust</li>
+              <li>Events, artists, offers</li>
+              <li>Loyalty signup</li>
+            </ul>
+          </div>
+          <div class="feature f2">
+            <div class="icon">⚡</div>
+            <h4>Automation</h4>
+            <ul>
+              <li>Time-aware content</li>
+              <li>Approval by text</li>
+              <li>Triggered follow-ups</li>
+              <li>Smart banners and modules</li>
+              <li>Song requests during live sets</li>
+              <li>Rotating specials and sold-out items</li>
+            </ul>
+          </div>
+          <div class="feature f3">
+            <div class="icon">✉</div>
+            <h4>SMS Loyalty</h4>
+            <ul>
+              <li>Ready-to-use setup</li>
+              <li>Approved sending already handled</li>
+              <li>Business-owned loyalty</li>
+              <li>Birthday and repeat-visit campaigns</li>
+              <li>Promos and reminders</li>
+              <li>Optional co-op loyalty network</li>
+            </ul>
+          </div>
+          <div class="feature f4">
+            <div class="icon">◎</div>
+            <h4>Sync & Distribution</h4>
+            <ul>
+              <li>Update once, publish everywhere</li>
+              <li>Website sync</li>
+              <li>Google-friendly essentials</li>
+              <li>Connected listing updates</li>
+              <li>Gulf Coast Radar for local partners</li>
+              <li>Public-facing consistency</li>
+            </ul>
+          </div>
+          <div class="feature f5">
+            <div class="icon">▣</div>
+            <h4>Built For Your Industry</h4>
+            <ul>
+              <li>Restaurants & bars</li>
+              <li>Salons & beauty</li>
+              <li>Home services</li>
+              <li>Real estate & sales</li>
+              <li>Musicians & venues</li>
+              <li>And more</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="loyalty">
+      <div class="container split">
+        <div class="loyalty-card">
+          <div class="kicker">Built-in SMS loyalty</div>
+          <h3>Already set up. Already ready. No extra texting platform.</h3>
+          <p class="lead" style="max-width:none">
+            When a business signs up for CyberCheck, they do not just get a smart page. They also get a working SMS
+            loyalty system that is ready to use from day one.
+          </p>
+
+          <div class="pill-row">
+            <div class="pill">No Twilio account for the client</div>
+            <div class="pill">No A2P headaches</div>
+            <div class="pill">No manual list building</div>
+            <div class="pill">No complicated opt-in setup</div>
+          </div>
+
+          <div class="twocol">
+            <div class="micro">
+              <h4>Business Loyalty</h4>
+              <p style="color:var(--muted);margin:0">
+                Standalone loyalty for one business. Collect opt-ins, send promos, reward repeat visits,
+                and run birthday or slow-day offers from one dashboard.
+              </p>
+            </div>
+            <div class="micro">
+              <h4>Gulf Coast Co-Op Network</h4>
+              <p style="color:var(--muted);margin:0">
+                For local Gulf Coast businesses, CyberCheck can add the co-op loyalty layer for cross-promotion,
+                shared reward opportunities, and stronger local repeat traffic.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>What businesses can do</h3>
+          <ul class="clean">
+            <li><i style="background:rgba(72,242,139,.14);color:var(--green)">✓</i><span>Capture loyalty signups from the QR page or website.</span></li>
+            <li><i style="background:rgba(72,242,139,.14);color:var(--green)">✓</i><span>Send happy hour alerts, event promos, reminders, and repeat-visit offers.</span></li>
+            <li><i style="background:rgba(72,242,139,.14);color:var(--green)">✓</i><span>Run campaigns without needing a separate texting vendor.</span></li>
+            <li><i style="background:rgba(72,242,139,.14);color:var(--green)">✓</i><span>Use one system for page updates and customer reactivation.</span></li>
+          </ul>
+          <div style="height:16px"></div>
+          <div class="banner">
+            <div>
+              <b>The page gets the customer in.</b><br>
+              <span style="color:var(--muted)">The SMS loyalty system brings them back.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="industries">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Industries</div>
+          <h2>Built for more than just restaurants</h2>
+          <p class="lead">
+            CyberCheck works across industries by changing the modules, not the whole system.
+            The same core offer can be adapted for different businesses.
+          </p>
+        </div>
+
+        <div class="industry-grid">
+          <div class="industry"><div class="icon" style="margin:0 auto;background:rgba(255,202,95,.15);color:var(--gold)">🍽</div><strong>Restaurants & Bars</strong><span>Menus, specials, loyalty, live music</span></div>
+          <div class="industry"><div class="icon" style="margin:0 auto;background:rgba(154,108,255,.15);color:var(--purple)">✂</div><strong>Salons & Beauty</strong><span>Services, booking, promos, reviews</span></div>
+          <div class="industry"><div class="icon" style="margin:0 auto;background:rgba(79,195,255,.15);color:var(--blue)">⌂</div><strong>Home Services</strong><span>Lead forms, quotes, follow-up</span></div>
+          <div class="industry"><div class="icon" style="margin:0 auto;background:rgba(72,242,139,.15);color:var(--green)">◆</div><strong>Sales & Real Estate</strong><span>Appointments, referrals, nurturing</span></div>
+          <div class="industry"><div class="icon" style="margin:0 auto;background:rgba(255,255,255,.08);color:#fff">♪</div><strong>Musicians & Venues</strong><span>Artist pages, events, fan engagement</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="restaurant">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Restaurant / venue version</div>
+          <h2>Menus, specials, live music, and SMS loyalty — all from one smart page.</h2>
+          <p class="lead">
+            This is where CyberCheck gets especially strong. Restaurants and venues change constantly.
+            CyberCheck lets them show the right thing at the right time and capture repeat traffic from the same page.
+          </p>
+        </div>
+
+        <div class="restaurant">
+          <div class="rest-box">
+            <h3 style="margin-top:0">What the guest sees</h3>
+            <ul class="clean">
+              <li><i style="background:rgba(72,242,139,.14);color:var(--green)">✓</i><span>Menu with market price items, catch of the day, rotating sides, and sold-out toggles.</span></li>
+              <li><i style="background:rgba(72,242,139,.14);color:var(--green)">✓</i><span>Happy hour and daily specials that only appear during active times.</span></li>
+              <li><i style="background:rgba(72,242,139,.14);color:var(--green)">✓</i><span>Live music, artist cards, and request-a-song buttons only during the approved set.</span></li>
+              <li><i style="background:rgba(72,242,139,.14);color:var(--green)">✓</i><span>Booking, reviews, loyalty signup, and event updates from the same scan.</span></li>
+            </ul>
+          </div>
+          <div class="rest-box">
+            <h3 style="margin-top:0">What the owner gets</h3>
+            <ul class="clean">
+              <li><i style="background:rgba(72,242,139,.14);color:var(--green)">✓</i><span>Update menu, specials, events, and artist schedules once from one dashboard.</span></li>
+              <li><i style="background:rgba(72,242,139,.14);color:var(--green)">✓</i><span>Approve artists by text and activate the right modules automatically.</span></li>
+              <li><i style="background:rgba(72,242,139,.14);color:var(--green)">✓</i><span>Capture customer opt-ins and run promotions without separate SMS setup.</span></li>
+              <li><i style="background:rgba(72,242,139,.14);color:var(--green)">✓</i><span>Sync the same source data to the smart page, website, and connected local distribution.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="demo">
+      <div class="cta">
+        <div>
+          <div class="kicker">Ready to get started?</div>
+          <h3>Turn one scan into repeat business.</h3>
+          <p>
+            Launch a smart business page, capture customer signups, and start running SMS loyalty
+            from one connected system.
+          </p>
+        </div>
+        <div style="display:grid;gap:14px">
+          <form id="cc-demo-form" style="display:grid;gap:12px;margin-top:4px;">
+            <input class="btn btn-secondary" type="text" id="cc-name" placeholder="Your name" style="text-align:left;padding:0 16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);color:#fff;border-radius:16px;min-height:50px;font:inherit;outline:none;">
+            <input class="btn btn-secondary" type="tel" id="cc-phone" placeholder="Phone number" style="text-align:left;padding:0 16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);color:#fff;border-radius:16px;min-height:50px;font:inherit;outline:none;">
+            <input class="btn btn-secondary" type="email" id="cc-email" placeholder="Email address" style="text-align:left;padding:0 16px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);color:#fff;border-radius:16px;min-height:50px;font:inherit;outline:none;">
+            <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;cursor:pointer;">
+              <input type="checkbox" id="cc-consent" style="margin-top:3px;flex-shrink:0;accent-color:#48f28b;">
+              <span style="color:rgba(255,255,255,0.55);">I agree to receive SMS from CyberCheck Inc. Msg &amp; data rates may apply. Reply STOP to opt out. See <a href="https://gulfcoastalhub.com/privacy" style="color:#48f28b;">Privacy Policy</a>.</span>
+            </label>
+            <button class="btn btn-primary" type="button" id="cc-demo-btn">Book a Demo</button>
+            <div id="cc-msg" style="font-size:13px;min-height:18px;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div>© 2026 CyberCheck Inc. &nbsp;·&nbsp; <a href="https://gulfcoastalhub.com/" style="color:inherit;">gulfcoastalhub.com</a> &nbsp;·&nbsp; <a href="mailto:info@cybercheckinc.com" style="color:inherit;">info@cybercheckinc.com</a> &nbsp;·&nbsp; (205) 810-4950</div>
+        <div style="margin-top:6px;font-size:13px;"><a href="https://gulfcoastalhub.com/privacy" style="color:inherit;">Privacy Policy</a> &nbsp;·&nbsp; <a href="https://gulfcoastalhub.com/terms" style="color:inherit;">Terms of Service</a></div>
+        <div style="margin-top:6px;font-size:11px;opacity:0.5;">SMS: Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out or HELP for help.</div>
+      </div>
+      <div>Smart Pages. Automation. SMS Loyalty. Real Results.</div>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  const btn=document.getElementById('cc-demo-btn');
+  if(!btn)return;
+  btn.addEventListener('click',async function(){
+    const name=(document.getElementById('cc-name')||{}).value||'';
+    const phone=(document.getElementById('cc-phone')||{}).value||'';
+    const email=(document.getElementById('cc-email')||{}).value||'';
+    const consent=(document.getElementById('cc-consent')||{}).checked;
+    const msg=document.getElementById('cc-msg');
+    if(!name&&!phone&&!email)return;
+    if(phone&&!consent){alert('Please check the SMS consent box.');return;}
+    btn.disabled=true;btn.textContent='Sending…';
+    try{
+      await fetch('https://cybercheck-api-database.vercel.app/api/gcr/lead-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,email,source:'cybercheck-sales-page'})});
+      document.getElementById('cc-demo-form').innerHTML='<p style="color:#48f28b;font-weight:800;font-size:17px;padding:10px 0;">✓ Got it! We\'ll be in touch shortly.</p>';
+    }catch(e){btn.disabled=false;btn.textContent='Book a Demo';if(msg)msg.style.color='#ff6f6f',msg.textContent='Something went wrong. Call (205) 810-4950.';}
+  });
+})();
+</script>
+
+<script>
+  (function(){
+    var btn = document.getElementById('pnavBtn');
+    var overlay = document.getElementById('pnavOverlay');
+    var close = document.getElementById('pnavClose');
+    if(btn) btn.onclick = function(){ overlay.classList.add('open'); };
+    if(close) close.onclick = function(){ overlay.classList.remove('open'); };
+    if(overlay) overlay.querySelectorAll('a').forEach(function(a){
+      a.onclick = function(){ overlay.classList.remove('open'); };
+    });
+  })();
+</script>
+
+</body>
+</html>

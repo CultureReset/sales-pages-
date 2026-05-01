@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Platform | Gulf Coast Radar + CyberCheck</title>
+  <meta name="description" content="A mobile-first booking platform page for Gulf Coast Radar and CyberCheck. Built for restaurants, activities, rentals, charters, photographers, artists, services, and local tourism operators." />
+
+  <style>
+    :root {
+      --bg: #04101d;
+      --bg2: #08182a;
+      --card: rgba(255,255,255,0.078);
+      --border: rgba(255,255,255,0.14);
+      --text: #ffffff;
+      --muted: #b8c5d8;
+      --blue: #149ad6;
+      --teal: #00b8c8;
+      --purple: #7657ff;
+      --pink: #d84fc7;
+      --orange: #f26a21;
+      --gold: #ffc857;
+      --green: #39d98a;
+      --red: #ff5b6e;
+      --shadow: 0 28px 80px rgba(0,0,0,0.42);
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(20,154,214,0.22), transparent 30%),
+        radial-gradient(circle at 80% 6%, rgba(118,87,255,0.18), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(242,106,33,0.14), transparent 32%),
+        linear-gradient(180deg, #04101d 0%, #08182a 46%, #030912 100%);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: min(var(--max), calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(4,16,29,0.14), rgba(4,16,29,0.96)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=80");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.34;
+    }
+
+    .page-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(4,16,29,0.96), rgba(4,16,29,0.36), rgba(4,16,29,0.96)),
+        radial-gradient(circle at 50% 34%, rgba(20,154,214,0.14), transparent 36%);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(4, 16, 29, 0.74);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 18px 42px rgba(20,154,214,0.34);
+      font-size: 24px;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .nav-links a:hover { color: white; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 950;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.22s ease;
+      white-space: nowrap;
+      text-align: center;
+      font: inherit;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--orange));
+      color: white;
+      box-shadow: 0 18px 44px rgba(20,154,214,0.32);
+    }
+
+    .btn-primary:hover, .btn-secondary:hover { transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.16);
+      color: white;
+    }
+
+    .hero {
+      padding: 76px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: #dce7ff;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(46px, 7vw, 88px);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      margin-bottom: 24px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, white, #72e8ff, #8c74ff, #ff8a3d);
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: #dce5f5;
+      font-size: clamp(18px, 2vw, 23px);
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .booking-preview {
+      border-radius: 42px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: var(--shadow);
+    }
+
+    .preview-top {
+      min-height: 230px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.06), rgba(4,16,29,0.88)),
+        url("https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      padding: 26px;
+    }
+
+    .preview-top h3 {
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .preview-body {
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .booking-step {
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .step-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(20,154,214,0.35), rgba(118,87,255,0.30));
+      font-size: 24px;
+    }
+
+    .booking-step b {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .booking-step span {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .status {
+      color: var(--green);
+      font-weight: 950;
+      font-size: 13px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .day {
+      min-height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: var(--muted);
+      font-weight: 850;
+      font-size: 13px;
+    }
+
+    .day.active {
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: white;
+    }
+
+    .day.open {
+      color: var(--green);
+      border-color: rgba(57,217,138,0.25);
+    }
+
+    section { padding: 70px 0; }
+
+    .section-head {
+      max-width: 850px;
+      margin-bottom: 30px;
+    }
+
+    .section-head.center {
+      text-align: center;
+      margin-inline: auto;
+    }
+
+    .kicker {
+      color: #88dfff;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 950;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.04;
+      letter-spacing: -0.05em;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .panel {
+      border-radius: 30px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+
+    .panel-pad { padding: 28px; }
+
+    .panel h3 {
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .panel p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 12px;
+      color: #e4edf9;
+      font-weight: 800;
+    }
+
+    .feature-list span::before {
+      content: "✓";
+      color: var(--green);
+      margin-right: 9px;
+      font-weight: 950;
+    }
+
+    .industry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .industry-card {
+      min-height: 176px;
+      padding: 22px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.22s ease;
+    }
+
+    .industry-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,0.115);
+    }
+
+    .industry-card .icon {
+      font-size: 34px;
+      margin-bottom: 18px;
+    }
+
+    .industry-card b {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .industry-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .flow-card {
+      padding: 24px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.12);
+      min-height: 230px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flow-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--purple), var(--orange));
+      font-weight: 950;
+      margin-bottom: 18px;
+    }
+
+    .flow-card h3 {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .flow-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .module {
+      padding: 24px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .module .icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .module b {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .module p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .data-flow {
+      display: grid;
+      gap: 14px;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .flow-label {
+      font-weight: 950;
+      color: white;
+    }
+
+    .flow-text {
+      color: var(--muted);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .price-card {
+      padding: 30px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .price-card.featured {
+      background: linear-gradient(180deg, rgba(20,154,214,0.24), rgba(255,255,255,0.078));
+      border-color: rgba(136,223,255,0.42);
+      box-shadow: 0 26px 70px rgba(20,154,214,0.16);
+      transform: translateY(-8px);
+    }
+
+    .badge {
+      align-self: flex-start;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,200,87,0.18);
+      border: 1px solid rgba(255,200,87,0.36);
+      color: #ffd978;
+      font-weight: 950;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .price-card h3 {
+      font-size: 26px;
+      line-height: 1.1;
+    }
+
+    .price-card p {
+      color: var(--muted);
+    }
+
+    .price {
+      font-size: 34px;
+      font-weight: 950;
+      color: var(--gold);
+      letter-spacing: -0.04em;
+    }
+
+    .price small {
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+
+    .price-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: #e4edf9;
+      font-weight: 800;
+      flex: 1;
+    }
+
+    .price-list li::before {
+      content: "✓";
+      color: var(--green);
+      margin-right: 9px;
+      font-weight: 950;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .input, textarea, select {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.08);
+      color: white;
+      border-radius: 18px;
+      padding: 15px 16px;
+      font: inherit;
+      outline: none;
+    }
+
+    .input::placeholder, textarea::placeholder {
+      color: rgba(255,255,255,0.55);
+    }
+
+    select option { color: #111; }
+
+    textarea {
+      min-height: 126px;
+      resize: vertical;
+      grid-column: 1 / -1;
+    }
+
+    .wide { grid-column: 1 / -1; }
+
+    .cta {
+      padding: 48px;
+      border-radius: 36px;
+      background:
+        linear-gradient(135deg, rgba(20,154,214,0.30), rgba(118,87,255,0.22), rgba(242,106,33,0.18)),
+        rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta h2 { margin-bottom: 8px; }
+
+    .cta p {
+      color: #dce5f5;
+      font-size: 18px;
+    }
+
+    footer {
+      padding: 42px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1040px) {
+      .hero-grid, .split-grid, .content-grid, .cta {
+        grid-template-columns: 1fr;
+      }
+
+      .flow {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .industry-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .module-grid, .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .price-card.featured {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links, .nav .btn {
+        display: none;
+      }
+
+      .brand { font-size: 14px; }
+
+      .container { width: min(100% - 28px, var(--max)); }
+
+      .hero {
+        padding-top: 46px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .booking-step {
+        grid-template-columns: 54px 1fr;
+      }
+
+      .booking-step .status {
+        grid-column: 1 / -1;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .flow, .industry-grid, .module-grid, .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-row {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      textarea, .wide {
+        grid-column: auto;
+      }
+
+      .cta {
+        padding: 30px;
+      }
+
+      .cta .btn, .btn {
+        width: 100%;
+      }
+    }
+  
+    /* ── page nav dropdown ── */
+    .pnav-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: white;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .pnav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4,16,29,0.97);
+      z-index: 999;
+      padding: 24px;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pnav-overlay.open { display: flex; }
+    .pnav-close {
+      align-self: flex-end;
+      font-size: 30px;
+      cursor: pointer;
+      color: rgba(255,255,255,0.5);
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .pnav-overlay a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: white !important;
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .pnav-overlay a:hover { background: rgba(255,255,255,0.12); }
+    .pnav-overlay a .ni { font-size: 22px; min-width: 28px; text-align: center; }
+    .pnav-title {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      padding: 8px 4px 4px;
+    }
+
+  
+    .pnav-btn { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: white; font-size: 22px; cursor: pointer; flex-shrink: 0; }
+  </style>
+</head>
+
+<body>
+  <div class="page-bg"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <div class="brand-logo">📅</div>
+        <div>
+          Booking Platform
+          <small>Powered by CyberCheck</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#industries">Industries</a>
+        <a href="#how">How It Works</a>
+        <a href="#modules">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#demo">Demo</a>
+      </nav>
+
+      <a class="btn btn-primary" href="#demo">Request Demo</a>
+      <button class="pnav-btn" id="pnavBtn">☰</button>
+    </div>
+  </header>
+
+  <div class="pnav-overlay" id="pnavOverlay">
+    <div class="pnav-close" id="pnavClose">✕</div>
+    <div class="pnav-title">All Pages</div>
+    <a href="gulf-coastal-hub-homepage.html"><span class="ni">🏠</span> Home</a>
+    <a href="gulf-coast-radar-trip-swipe-sales-page.html"><span class="ni">🌊</span> Gulf Coast Radar</a>
+    <a href="gulf-coast-radar-trip-swipe-sales-page.html"><span class="ni">💜</span> Trip Swipe</a>
+    <a href="booking-platform-cybercheck-gulf-coast-radar.html"><span class="ni">📅</span> Booking Platform</a>
+    <a href="structured-data-engine-cybercheck-gcr.html"><span class="ni">🧬</span> Structured Data</a>
+    <a href="cybercheck_restaurant_sales_page 2.html"><span class="ni">🍽️</span> Restaurants</a>
+    <a href="artist-profile-cybercheck-page.html"><span class="ni">🎤</span> Artists</a>
+    <a href="fishing-charter-profile-gulf-coast-radar.html"><span class="ni">🎣</span> Fishing Charters</a>
+    <a href="photographer-profile-gulf-coast-radar.html"><span class="ni">📸</span> Photographers</a>
+    <a href="rental-business-profile-gulf-coast-radar.html"><span class="ni">🏖️</span> Rentals</a>
+    <a href="service-business-profile-gulf-coast-radar.html"><span class="ni">🛠️</span> Services</a>
+    <a href="restaurant-profile-gulf-coast-radar.html"><span class="ni">⭐</span> Live Profile Example</a>
+    <a href="cybercheck_sales_page.html"><span class="ni">📲</span> CyberCheck Platform</a>
+  </div>
+
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Bookings • Payments • SMS • Reviews • CRM</div>
+          <h1>The booking platform for <span class="gradient">local tourism and service businesses.</span></h1>
+          <p>
+            Let restaurants, charters, rentals, photographers, artists, activities, and service businesses take bookings,
+            collect deposits, send confirmations, manage availability, and follow up automatically from one structured profile.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo">Request Platform Demo</a>
+            <a class="btn btn-secondary" href="#industries">See Use Cases</a>
+          </div>
+
+          <div class="trust-row">
+            <span class="trust-pill">📲 Mobile-first booking</span>
+            <span class="trust-pill">💬 SMS confirmations</span>
+            <span class="trust-pill">💳 Deposits & payments</span>
+            <span class="trust-pill">⭐ Review follow-up</span>
+          </div>
+        </div>
+
+        <div class="booking-preview" aria-label="Booking platform preview">
+          <div class="preview-top">
+            <h3>Book a 6-Hour Fishing Trip</h3>
+          </div>
+
+          <div class="preview-body">
+            <div class="booking-step">
+              <div class="step-icon">🎣</div>
+              <div>
+                <b>Select service</b>
+                <span>6-Hour Nearshore Trip • Up to 6 guests</span>
+              </div>
+              <div class="status">$850</div>
+            </div>
+
+            <div class="booking-step">
+              <div class="step-icon">📅</div>
+              <div>
+                <b>Pick date</b>
+                <span>Open dates update from availability rules</span>
+              </div>
+              <div class="status">Open</div>
+            </div>
+
+            <div class="calendar-grid">
+              <div class="day">Mon</div>
+              <div class="day open">Tue</div>
+              <div class="day active">Wed</div>
+              <div class="day">Thu</div>
+              <div class="day open">Fri</div>
+              <div class="day open">Sat</div>
+              <div class="day">Sun</div>
+            </div>
+
+            <div class="booking-step">
+              <div class="step-icon">💳</div>
+              <div>
+                <b>Deposit required</b>
+                <span>Hold the booking, reduce no-shows, and confirm by text</span>
+              </div>
+              <div class="status">$150</div>
+            </div>
+
+            <a class="btn btn-primary" href="#demo">Continue Booking</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container split-grid">
+        <div class="panel">
+          <div class="panel-pad">
+            <div class="kicker">The problem</div>
+            <h3>Local businesses lose bookings because the process is scattered.</h3>
+            <p>
+              Customers jump between Google, Facebook, websites, text messages, phone calls,
+              payment links, calendars, and old booking forms. That creates delays, confusion, and missed revenue.
+            </p>
+
+            <div class="feature-list">
+              <span>Customers cannot easily see what is available</span>
+              <span>Owners manually answer the same questions over and over</span>
+              <span>Deposits, reminders, and follow-ups are not connected</span>
+              <span>Reviews and repeat marketing are usually forgotten</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-pad">
+            <div class="kicker">The solution</div>
+            <h3>One booking layer connected to every business profile.</h3>
+            <p>
+              CyberCheck turns each profile into a booking engine. Gulf Coast Radar and Trip Swipe
+              drive discovery. The booking platform turns that attention into confirmed appointments, rentals, trips, reservations, and service jobs.
+            </p>
+
+            <div class="feature-list">
+              <span>Book directly from business profiles</span>
+              <span>Collect deposits or full payments</span>
+              <span>Send SMS/email confirmations and reminders</span>
+              <span>Trigger reviews, loyalty, referrals, and follow-ups</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="industries">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">Built for multiple industries</div>
+          <h2>One booking engine. Different layouts by business type.</h2>
+          <p>
+            The same foundation can power bookings for restaurants, fishing charters, rentals, photographers,
+            artists, tours, activities, and service businesses.
+          </p>
+        </div>
+
+        <div class="industry-grid">
+          <article class="industry-card">
+            <div>
+              <div class="icon">🍽️</div>
+              <b>Restaurants</b>
+              <p>Reservations, private events, waitlist, catering, QR menu leads, and loyalty signups.</p>
+            </div>
+          </article>
+
+          <article class="industry-card">
+            <div>
+              <div class="icon">🎣</div>
+              <b>Fishing Charters</b>
+              <p>Trip packages, deposits, group size, preferred dates, weather policies, and SMS updates.</p>
+            </div>
+          </article>
+
+          <article class="industry-card">
+            <div>
+              <div class="icon">🏖️</div>
+              <b>Rentals</b>
+              <p>Inventory, rental dates, delivery address, deposits, return reminders, and add-on bundles.</p>
+            </div>
+          </article>
+
+          <article class="industry-card">
+            <div>
+              <div class="icon">📸</div>
+              <b>Photographers</b>
+              <p>Session packages, location choices, deposits, outfit notes, gallery delivery, and reminders.</p>
+            </div>
+          </article>
+
+          <article class="industry-card">
+            <div>
+              <div class="icon">🎤</div>
+              <b>Artists</b>
+              <p>Show booking, private events, venue inquiries, calendar visibility, tip jar, and fan alerts.</p>
+            </div>
+          </article>
+
+          <article class="industry-card">
+            <div>
+              <div class="icon">🚤</div>
+              <b>Activities</b>
+              <p>Boat rides, tours, dolphin cruises, parasailing, ticketing, capacity, waivers, and check-ins.</p>
+            </div>
+          </article>
+
+          <article class="industry-card">
+            <div>
+              <div class="icon">🛠️</div>
+              <b>Services</b>
+              <p>Quote requests, appointment scheduling, project details, service area, and recurring plans.</p>
+            </div>
+          </article>
+
+          <article class="industry-card">
+            <div>
+              <div class="icon">🏨</div>
+              <b>Hotels / Hosts</b>
+              <p>Concierge referrals, guest bookings, QR links, tracked commissions, and local experience bundles.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">How it works</div>
+          <h2>The booking flow is simple.</h2>
+          <p>
+            Keep it clean for customers and powerful for operators. The visitor gets an easy flow.
+            The business gets structured data, payments, alerts, and follow-up.
+          </p>
+        </div>
+
+        <div class="flow">
+          <article class="flow-card">
+            <div class="flow-number">1</div>
+            <h3>Customer finds business</h3>
+            <p>From Gulf Coast Radar search, Trip Swipe, QR code, Google, social media, or direct profile link.</p>
+          </article>
+
+          <article class="flow-card">
+            <div class="flow-number">2</div>
+            <h3>Selects offer</h3>
+            <p>They choose a service, trip, table, session, rental item, event, or package.</p>
+          </article>
+
+          <article class="flow-card">
+            <div class="flow-number">3</div>
+            <h3>Picks date & time</h3>
+            <p>Availability rules control what can be booked, requested, waitlisted, or held.</p>
+          </article>
+
+          <article class="flow-card">
+            <div class="flow-number">4</div>
+            <h3>Pays or requests</h3>
+            <p>Collect deposits, full payments, card holds, quote requests, or manual approval submissions.</p>
+          </article>
+
+          <article class="flow-card">
+            <div class="flow-number">5</div>
+            <h3>Follow-up starts</h3>
+            <p>SMS confirmations, reminders, review requests, loyalty offers, referrals, and CRM tagging.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">Platform features</div>
+          <h2>Everything needed to convert discovery into revenue.</h2>
+          <p>
+            The booking system should not just collect appointments. It should connect the customer,
+            payment, business data, calendar, reviews, loyalty, and future AI workflows.
+          </p>
+        </div>
+
+        <div class="module-grid">
+          <article class="module">
+            <div class="icon">📅</div>
+            <b>Availability Rules</b>
+            <p>Set business hours, service duration, buffers, blackout dates, capacity, staff, and approval rules.</p>
+          </article>
+
+          <article class="module">
+            <div class="icon">💳</div>
+            <b>Deposits & Payments</b>
+            <p>Collect deposits, full payments, tips, add-ons, booking fees, and optional platform commissions.</p>
+          </article>
+
+          <article class="module">
+            <div class="icon">💬</div>
+            <b>SMS Confirmations</b>
+            <p>Send confirmation texts, reminders, arrival instructions, reschedule links, and post-visit follow-ups.</p>
+          </article>
+
+          <article class="module">
+            <div class="icon">🧾</div>
+            <b>Booking Forms</b>
+            <p>Collect customer details, party size, location, special requests, waivers, notes, and intake questions.</p>
+          </article>
+
+          <article class="module">
+            <div class="icon">⭐</div>
+            <b>Review Triggers</b>
+            <p>Send review prompts after completed bookings and connect reviews to verified visits or completed jobs.</p>
+          </article>
+
+          <article class="module">
+            <div class="icon">📊</div>
+            <b>Operator Dashboard</b>
+            <p>See bookings, leads, payments, conversion, source attribution, QR scans, and customer history.</p>
+          </article>
+
+          <article class="module">
+            <div class="icon">🔗</div>
+            <b>Referral Tracking</b>
+            <p>Track referrals from hotels, hosts, QR codes, influencers, concierge links, and local partners.</p>
+          </article>
+
+          <article class="module">
+            <div class="icon">🤖</div>
+            <b>AI Ready</b>
+            <p>Structured booking data can feed AI concierge answers, itinerary planning, and future voice booking.</p>
+          </article>
+
+          <article class="module">
+            <div class="icon">📲</div>
+            <b>No-App Customer Flow</b>
+            <p>Customers can book from any phone through a mobile web page without downloading another app.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="data">
+      <div class="container content-grid">
+        <div class="panel">
+          <div class="panel-pad">
+            <div class="kicker">The data layer</div>
+            <h3>The booking platform is not separate from the profile system.</h3>
+            <p>
+              This is the important part: bookings, profiles, menus, services, events, rentals, specials,
+              reviews, and SMS flows should all connect to the same structured business data.
+            </p>
+
+            <div class="data-flow">
+              <div class="flow-row">
+                <div class="flow-label">Business profile</div>
+                <div class="flow-text">Name, photos, categories, service area, hours, booking rules, offers, pricing, policies.</div>
+              </div>
+
+              <div class="flow-row">
+                <div class="flow-label">Booking data</div>
+                <div class="flow-text">Customer, date, time, service, party size, payment, notes, source, referral, status.</div>
+              </div>
+
+              <div class="flow-row">
+                <div class="flow-label">Automation</div>
+                <div class="flow-text">Confirmations, reminders, review prompts, loyalty, referrals, no-show protection, CRM tagging.</div>
+              </div>
+
+              <div class="flow-row">
+                <div class="flow-label">Discovery</div>
+                <div class="flow-text">Gulf Coast Radar, Trip Swipe, QR codes, AI concierge, partner pages, and direct links all drive bookings.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-pad">
+            <div class="kicker">Operator value</div>
+            <h3>What businesses actually get.</h3>
+            <p>
+              The business gets fewer missed calls, cleaner customer details, fewer no-shows,
+              more organized bookings, better follow-up, and more visibility across the Gulf Coast discovery network.
+            </p>
+
+            <div class="feature-list">
+              <span>More direct bookings from profile pages</span>
+              <span>Less back-and-forth by text and phone</span>
+              <span>Deposits reduce no-shows and fake inquiries</span>
+              <span>Every booking can become a review, referral, or repeat customer</span>
+              <span>Bookings can be tied back to QR codes, partners, ads, and listings</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">Simple launch pricing</div>
+          <h2>Start with booking, then expand into the full business system.</h2>
+          <p>Simple monthly pricing. Start with what you need and expand as your business grows.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Booking Starter</h3>
+            <p>For businesses that need a simple booking or quote request flow.</p>
+            <div class="price">$49 <small>/mo</small></div>
+            <ul class="price-list">
+              <li>Booking profile page</li>
+              <li>Service/package setup</li>
+              <li>Quote or booking request form</li>
+              <li>Email notifications</li>
+              <li>Basic lead tracking</li>
+              <li>Gulf Coast Radar listing connection</li>
+            </ul>
+            <a class="btn btn-secondary" href="#demo">Start Simple</a>
+          </article>
+
+          <article class="price-card featured">
+            <span class="badge">Best Launch Offer</span>
+            <h3>Booking Pro</h3>
+            <p>For operators that want real booking automation and SMS follow-up.</p>
+            <div class="price">$99 <small>/mo</small></div>
+            <ul class="price-list">
+              <li>Everything in Starter</li>
+              <li>Calendar availability</li>
+              <li>SMS confirmations/reminders</li>
+              <li>Deposit/payment links</li>
+              <li>Review follow-up</li>
+              <li>Trip Swipe placement option</li>
+              <li>Basic analytics dashboard</li>
+            </ul>
+            <a class="btn btn-primary" href="#demo">Request Demo</a>
+          </article>
+
+          <article class="price-card">
+            <h3>Booking + Growth</h3>
+            <p>For businesses that want bookings, referrals, loyalty, and marketing automation.</p>
+            <div class="price">Custom</div>
+            <ul class="price-list">
+              <li>Everything in Pro</li>
+              <li>Referral/partner tracking</li>
+              <li>Stripe payment configuration</li>
+              <li>QR code campaigns</li>
+              <li>Loyalty/text list</li>
+              <li>AI concierge integration-ready</li>
+              <li>White-label options</li>
+            </ul>
+            <a class="btn btn-secondary" href="#demo">Talk Strategy</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="container content-grid">
+        <div class="panel">
+          <div class="panel-pad">
+            <div class="kicker">Demo request</div>
+            <h3>See how the booking platform fits your business.</h3>
+            <p>
+              Use this form for businesses that want to add booking, quote requests,
+              deposits, SMS reminders, reviews, or referral tracking to their profile.
+            </p>
+
+            <form class="form-grid">
+              <input class="input" type="text" placeholder="Your name" />
+              <input class="input" type="tel" placeholder="Phone number" />
+              <input class="input" type="email" placeholder="Email address" />
+              <input class="input" type="text" placeholder="Business name" />
+
+              <select>
+                <option>Business type</option>
+                <option>Restaurant</option>
+                <option>Fishing charter</option>
+                <option>Rental business</option>
+                <option>Photographer</option>
+                <option>Artist / performer</option>
+                <option>Tour / activity</option>
+                <option>Service business</option>
+                <option>Hotel / property manager</option>
+              </select>
+
+              <select>
+                <option>What do you need?</option>
+                <option>Booking requests</option>
+                <option>Live availability calendar</option>
+                <option>Deposits / payments</option>
+                <option>SMS reminders</option>
+                <option>Referral tracking</option>
+                <option>Full booking + marketing system</option>
+              </select>
+
+              <textarea placeholder="Tell us what you book, how customers currently book, and what you want automated..."></textarea>
+              <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;cursor:pointer;grid-column:1/-1;margin-top:4px;">
+                <input type="checkbox" name="sms_consent" style="margin-top:3px;flex-shrink:0;accent-color:#39d98a;">
+                <span style="color:rgba(255,255,255,0.55);">I agree to receive SMS messages from CyberCheck Inc. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out or HELP for help. See <a href="https://gulfcoastalhub.com/privacy" style="color:#88dfff;">Privacy Policy</a>.</span>
+              </label>
+              <button class="btn btn-primary wide" type="button" id="cc-demo-btn">Request Booking Demo</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-pad">
+            <div class="kicker">Best first build</div>
+            <h3>Build the booking system in phases.</h3>
+            <p>
+              Do not overbuild it first. Launch with booking requests, SMS notifications,
+              and manual approval. Then add live availability, deposits, payments, partner tracking, and AI booking.
+            </p>
+
+            <div class="data-flow">
+              <div class="flow-row">
+                <div class="flow-label">Phase 1</div>
+                <div class="flow-text">Booking request form, business notification, customer confirmation, admin dashboard.</div>
+              </div>
+
+              <div class="flow-row">
+                <div class="flow-label">Phase 2</div>
+                <div class="flow-text">Availability rules, calendar slots, deposit links, Stripe, SMS reminders.</div>
+              </div>
+
+              <div class="flow-row">
+                <div class="flow-label">Phase 3</div>
+                <div class="flow-text">Referral tracking, partner payouts, reviews, loyalty, Trip Swipe integration.</div>
+              </div>
+
+              <div class="flow-row">
+                <div class="flow-label">Phase 4</div>
+                <div class="flow-text">AI concierge booking, voice booking, dynamic itinerary booking, and bundled experiences.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h2>Discovery is only half the business. Booking is where the money is.</h2>
+            <p>
+              Gulf Coast Radar helps people find businesses. Trip Swipe helps them choose.
+              The CyberCheck booking platform turns that attention into paid trips, appointments, rentals, sessions, events, and services.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="#demo">Request Demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <div>© 2026 CyberCheck Inc. &nbsp;·&nbsp; <a href="https://gulfcoastalhub.com/" style="color:inherit;">gulfcoastalhub.com</a> &nbsp;·&nbsp; <a href="mailto:info@cybercheckinc.com" style="color:inherit;">info@cybercheckinc.com</a> &nbsp;·&nbsp; (205) 810-4950</div>
+        <div style="margin-top:6px;font-size:13px;"><a href="https://gulfcoastalhub.com/privacy" style="color:inherit;">Privacy Policy</a> &nbsp;·&nbsp; <a href="https://gulfcoastalhub.com/terms" style="color:inherit;">Terms of Service</a></div>
+        <div style="margin-top:6px;font-size:11px;opacity:0.5;">SMS: Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out or HELP for help.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#industries">Industries</a>
+        <a href="#how">How It Works</a>
+        <a href="#modules">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#demo">Demo</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  const API='https://cybercheck-api-database.vercel.app';
+  const btn=document.getElementById('cc-demo-btn');
+  const form=btn&&btn.closest('form');
+  if(!btn||!form)return;
+  btn.addEventListener('click',async function(){
+    const g=s=>(form.querySelector(s)||{}).value||'';
+    const name=g('input[placeholder*="name" i]'),phone=g('input[type="tel"]'),email=g('input[type="email"]'),biz=g('input[placeholder*="business" i]'),msg=g('textarea');
+    const selects=form.querySelectorAll('select');
+    const btype=(selects[0]||{}).value||'',need=(selects[1]||{}).value||'';
+    const consent=(form.querySelector('input[type="checkbox"]')||{}).checked;
+    if(!name&&!phone&&!email)return;
+    if(phone&&!consent){alert('Please check the SMS consent box.');return;}
+    const orig=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
+    try{
+      await fetch(API+'/api/gcr/lead-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,email,business_name:biz,business_type:btype,message:msg+' | Need: '+need,source:'booking-platform-demo'})});
+      form.innerHTML='<p style="padding:22px;color:#39d98a;font-weight:800;font-size:17px;text-align:center;">✓ Demo request received! We\'ll reach out shortly.</p>';
+    }catch(e){btn.disabled=false;btn.textContent=orig;}
+  });
+})();
+</script>
+
+<script>
+  (function(){
+    var btn = document.getElementById('pnavBtn');
+    var overlay = document.getElementById('pnavOverlay');
+    var close = document.getElementById('pnavClose');
+    if(btn) btn.onclick = function(){ overlay.classList.add('open'); };
+    if(close) close.onclick = function(){ overlay.classList.remove('open'); };
+    if(overlay) overlay.querySelectorAll('a').forEach(function(a){
+      a.onclick = function(){ overlay.classList.remove('open'); };
+    });
+  })();
+</script>
+
+</body>
+</html>

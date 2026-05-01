@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gulf Coast Radar + Trip Swipe</title>
+  <meta name="description" content="Find restaurants, live music, happy hours, boat rentals, events and local experiences across the Gulf Coast. Search it, swipe it, plan it." />
+
+  <style>
+    :root {
+      --navy: #06111f;
+      --navy-2: #09192b;
+      --card: rgba(9, 25, 43, 0.82);
+      --card-2: rgba(255,255,255,0.08);
+      --text: #ffffff;
+      --muted: #b8c2d6;
+      --blue: #149ad6;
+      --teal: #00b8c8;
+      --purple: #7657ff;
+      --pink: #d84fc7;
+      --orange: #f26a21;
+      --gold: #f5b83d;
+      --green: #38c172;
+      --border: rgba(255,255,255,0.14);
+      --shadow: 0 24px 70px rgba(0,0,0,0.35);
+      --radius: 28px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(118, 87, 255, 0.18), transparent 32%),
+        radial-gradient(circle at 80% 20%, rgba(242, 106, 33, 0.14), transparent 30%),
+        linear-gradient(180deg, #04101d 0%, #071525 42%, #040b14 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 760px;
+      background:
+        linear-gradient(180deg, rgba(4, 13, 25, 0.22), rgba(4, 13, 25, 0.94)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=80");
+      background-size: cover;
+      background-position: center;
+      opacity: 0.62;
+      z-index: -2;
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 55% 35%, rgba(118, 87, 255, 0.20), transparent 30%),
+        linear-gradient(90deg, rgba(3, 10, 20, 0.88), rgba(3, 10, 20, 0.35), rgba(3, 10, 20, 0.88));
+      z-index: -1;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(4, 13, 25, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 18px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      box-shadow: 0 12px 34px rgba(65, 110, 255, 0.32);
+      font-size: 24px;
+    }
+
+    .brand span span {
+      color: var(--teal);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 900;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.22s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--pink), var(--orange));
+      color: white;
+      box-shadow: 0 18px 44px rgba(118, 87, 255, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 54px rgba(118, 87, 255, 0.46);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.16);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.13);
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      padding: 92px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: #dce7ff;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(46px, 7vw, 88px);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      margin-bottom: 24px;
+      max-width: 760px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #ffffff, #8b73ff, #ff6b2c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: #d7deea;
+      font-size: clamp(18px, 2vw, 23px);
+      max-width: 720px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .phone-showcase {
+      position: relative;
+      min-height: 630px;
+    }
+
+    .phone {
+      width: min(390px, 100%);
+      margin-left: auto;
+      border-radius: 46px;
+      padding: 14px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.24), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: var(--shadow);
+      transform: rotate(2deg);
+    }
+
+    .phone-screen {
+      overflow: hidden;
+      border-radius: 36px;
+      background: #06111f;
+      border: 1px solid rgba(255,255,255,0.13);
+      min-height: 585px;
+      position: relative;
+    }
+
+    .phone-hero {
+      height: 280px;
+      background:
+        linear-gradient(180deg, transparent 30%, rgba(6,17,31,0.92) 100%),
+        url("https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80");
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px;
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 2;
+    }
+
+    .circle-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(0,0,0,0.36);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(14px);
+      font-size: 20px;
+    }
+
+    .photo-count {
+      position: absolute;
+      right: 18px;
+      bottom: 22px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.52);
+      border: 1px solid rgba(255,255,255,0.16);
+      font-weight: 800;
+    }
+
+    .phone-content {
+      padding: 22px;
+      margin-top: -24px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .phone-content h3 {
+      font-size: 34px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      letter-spacing: -0.04em;
+    }
+
+    .meta {
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .rating {
+      color: var(--gold);
+    }
+
+    .verified {
+      color: #62a8ff;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 16px 0 20px;
+    }
+
+    .tag {
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 900;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .tag.blue { background: rgba(20,154,214,0.28); }
+    .tag.green { background: rgba(56,193,114,0.23); }
+    .tag.purple { background: rgba(118,87,255,0.28); }
+    .tag.orange { background: rgba(242,106,33,0.28); }
+
+    .phone-card {
+      padding: 17px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.11);
+      margin-bottom: 14px;
+    }
+
+    .phone-card strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .swipe-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .swipe-action {
+      min-height: 70px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.10);
+      font-weight: 900;
+      color: var(--muted);
+    }
+
+    .swipe-action.save {
+      background: white;
+      color: #ff3f76;
+      box-shadow: 0 16px 40px rgba(255,63,118,0.22);
+    }
+
+    .floating-card {
+      position: absolute;
+      left: 0;
+      bottom: 64px;
+      width: 290px;
+      border-radius: 28px;
+      padding: 22px;
+      background: rgba(8, 20, 36, 0.86);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(20px);
+      transform: rotate(-5deg);
+    }
+
+    .floating-card h4 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .floating-card p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .mini-search {
+      display: flex;
+      overflow: hidden;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .mini-search input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      color: white;
+      padding: 14px;
+      outline: none;
+      min-width: 0;
+    }
+
+    .mini-search button {
+      width: 50px;
+      border: 0;
+      background: var(--blue);
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-head {
+      max-width: 820px;
+      margin-bottom: 36px;
+    }
+
+    .section-head.center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .section-kicker {
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.03;
+      letter-spacing: -0.05em;
+      margin-bottom: 16px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .split-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      padding: 32px;
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255,255,255,0.10), rgba(255,255,255,0.045));
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 60px rgba(0,0,0,0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      right: -120px;
+      top: -120px;
+      background: radial-gradient(circle, rgba(118,87,255,0.24), transparent 70%);
+    }
+
+    .product-card.search::after {
+      background: radial-gradient(circle, rgba(20,154,214,0.28), transparent 70%);
+    }
+
+    .product-icon {
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+
+    .product-card h3 {
+      font-size: 30px;
+      margin-bottom: 8px;
+      letter-spacing: -0.03em;
+    }
+
+    .product-card p {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 17px;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 12px;
+      color: #dce7ff;
+      font-weight: 700;
+    }
+
+    .check {
+      color: var(--green);
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .search-panel {
+      border-radius: 34px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.13);
+      box-shadow: var(--shadow);
+    }
+
+    .search-panel-top {
+      padding: 34px;
+      background:
+        linear-gradient(135deg, rgba(20,154,214,0.32), rgba(118,87,255,0.20)),
+        rgba(255,255,255,0.04);
+    }
+
+    .big-search {
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.94);
+      margin-top: 20px;
+    }
+
+    .big-search input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      color: #0b1930;
+      font-size: 17px;
+      padding: 0 12px;
+      background: transparent;
+      font-weight: 700;
+    }
+
+    .big-search button {
+      width: 58px;
+      height: 58px;
+      border: 0;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: white;
+      font-size: 23px;
+      cursor: pointer;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 22px;
+    }
+
+    .chip {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: #e8eefc;
+      font-weight: 800;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      counter-reset: steps;
+    }
+
+    .step-card {
+      padding: 26px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      min-height: 220px;
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--purple), var(--orange));
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .step-card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+    }
+
+    .business {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0)),
+        radial-gradient(circle at 15% 20%, rgba(20,154,214,0.16), transparent 28%),
+        radial-gradient(circle at 85% 40%, rgba(242,106,33,0.14), transparent 30%);
+    }
+
+    .business-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .business-panel {
+      padding: 34px;
+      border-radius: 34px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.13);
+      position: sticky;
+      top: 110px;
+    }
+
+    .business-panel p {
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 22px;
+    }
+
+    .data-flow {
+      display: grid;
+      gap: 16px;
+    }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .flow-label {
+      font-weight: 900;
+      color: white;
+    }
+
+    .flow-text {
+      color: var(--muted);
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .module {
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.11);
+    }
+
+    .module b {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 7px;
+    }
+
+    .module p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .comparison {
+      overflow: hidden;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.07);
+    }
+
+    .comparison table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .comparison th,
+    .comparison td {
+      padding: 22px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.09);
+      vertical-align: top;
+    }
+
+    .comparison th {
+      color: white;
+      font-size: 18px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .comparison td {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .comparison tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .price-card {
+      padding: 30px;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .price-card.featured {
+      background: linear-gradient(180deg, rgba(118,87,255,0.24), rgba(255,255,255,0.075));
+      border-color: rgba(118,87,255,0.55);
+      transform: translateY(-8px);
+      box-shadow: 0 28px 80px rgba(118,87,255,0.20);
+    }
+
+    .badge {
+      align-self: flex-start;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(245,184,61,0.18);
+      border: 1px solid rgba(245,184,61,0.36);
+      color: #ffd978;
+      font-weight: 900;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .price-card h3 {
+      font-size: 26px;
+    }
+
+    .price-card p {
+      color: var(--muted);
+    }
+
+    .price-list {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      color: #dfe8fb;
+      font-weight: 700;
+      flex: 1;
+    }
+
+    .price-list li::before {
+      content: "✓";
+      color: var(--green);
+      margin-right: 9px;
+      font-weight: 900;
+    }
+
+    .cta-band {
+      padding: 54px;
+      border-radius: 40px;
+      background:
+        linear-gradient(135deg, rgba(20,154,214,0.30), rgba(118,87,255,0.36), rgba(242,106,33,0.24)),
+        rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .cta-band h2 {
+      margin: 0 0 10px;
+    }
+
+    .cta-band p {
+      color: #e5ecfb;
+      font-size: 19px;
+      max-width: 760px;
+    }
+
+    footer {
+      padding: 42px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links,
+      .nav-actions .btn-secondary {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.12);
+        font-size: 22px;
+      }
+
+      .hero {
+        padding-top: 56px;
+      }
+
+      .hero-grid,
+      .business-grid,
+      .split-cards,
+      .cta-band {
+        grid-template-columns: 1fr;
+      }
+
+      .phone-showcase {
+        min-height: auto;
+      }
+
+      .phone {
+        margin: 0 auto;
+        transform: none;
+      }
+
+      .floating-card {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        margin: -20px auto 0;
+        transform: none;
+        width: min(360px, 90%);
+      }
+
+      .steps,
+      .pricing-grid,
+      .module-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .business-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .brand {
+        font-size: 14px;
+      }
+
+      .logo {
+        width: 42px;
+        height: 42px;
+      }
+
+      .nav-actions .btn-primary {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .steps,
+      .pricing-grid,
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-row {
+        grid-template-columns: 1fr;
+      }
+
+      .comparison {
+        overflow-x: auto;
+      }
+
+      .comparison table {
+        min-width: 720px;
+      }
+
+      .cta-band {
+        padding: 32px;
+        border-radius: 30px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .trust-row {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .big-search {
+        flex-direction: column;
+      }
+
+      .big-search input {
+        min-height: 52px;
+      }
+
+      .big-search button {
+        width: 100%;
+      }
+    }
+  
+    /* ── page nav dropdown ── */
+    .pnav-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: white;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .pnav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4,16,29,0.97);
+      z-index: 999;
+      padding: 24px;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pnav-overlay.open { display: flex; }
+    .pnav-close {
+      align-self: flex-end;
+      font-size: 30px;
+      cursor: pointer;
+      color: rgba(255,255,255,0.5);
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .pnav-overlay a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: white !important;
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .pnav-overlay a:hover { background: rgba(255,255,255,0.12); }
+    .pnav-overlay a .ni { font-size: 22px; min-width: 28px; text-align: center; }
+    .pnav-title {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      padding: 8px 4px 4px;
+    }
+
+  
+    .pnav-btn { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: white; font-size: 22px; cursor: pointer; flex-shrink: 0; }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="hero-bg"></div>
+
+    <header>
+      <div class="container nav">
+        <a href="#" class="brand" aria-label="Gulf Coast Radar home">
+          <div class="logo">🌊</div>
+          <span>Gulf<span>Coast</span>Radar</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#how">How It Works</a>
+          <a href="#tourists">For Tourists</a>
+          <a href="#business">For Businesses</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn-secondary" href="#business">List Your Business</a>
+          <a class="btn btn-primary" href="#start">Start Exploring</a>
+          <button class="mobile-menu" aria-label="Open menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+  <div class="pnav-overlay" id="pnavOverlay">
+    <div class="pnav-close" id="pnavClose">✕</div>
+    <div class="pnav-title">All Pages</div>
+    <a href="gulf-coastal-hub-homepage.html"><span class="ni">🏠</span> Home</a>
+    <a href="gulf-coast-radar-trip-swipe-sales-page.html"><span class="ni">🌊</span> Gulf Coast Radar</a>
+    <a href="gulf-coast-radar-trip-swipe-sales-page.html"><span class="ni">💜</span> Trip Swipe</a>
+    <a href="booking-platform-cybercheck-gulf-coast-radar.html"><span class="ni">📅</span> Booking Platform</a>
+    <a href="structured-data-engine-cybercheck-gcr.html"><span class="ni">🧬</span> Structured Data</a>
+    <a href="cybercheck_restaurant_sales_page 2.html"><span class="ni">🍽️</span> Restaurants</a>
+    <a href="artist-profile-cybercheck-page.html"><span class="ni">🎤</span> Artists</a>
+    <a href="fishing-charter-profile-gulf-coast-radar.html"><span class="ni">🎣</span> Fishing Charters</a>
+    <a href="photographer-profile-gulf-coast-radar.html"><span class="ni">📸</span> Photographers</a>
+    <a href="rental-business-profile-gulf-coast-radar.html"><span class="ni">🏖️</span> Rentals</a>
+    <a href="service-business-profile-gulf-coast-radar.html"><span class="ni">🛠️</span> Services</a>
+    <a href="restaurant-profile-gulf-coast-radar.html"><span class="ni">⭐</span> Live Profile Example</a>
+    <a href="cybercheck_sales_page.html"><span class="ni">📲</span> CyberCheck Platform</a>
+  </div>
+
+
+    <main>
+      <section class="hero" id="start">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">🌴 Orange Beach • Gulf Shores • Perdido Key</div>
+            <h1>Find It. <span class="gradient-text">Swipe It.</span> Plan It.</h1>
+            <p>
+              The Gulf Coast’s smarter way to discover restaurants, live music, happy hours,
+              boat rentals, events, and local experiences — all built around what visitors actually want.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#tourists">Start Exploring Free</a>
+              <a class="btn btn-secondary" href="#business">Get My Business Listed</a>
+            </div>
+
+            <div class="trust-row">
+              <span class="trust-pill">📱 No app download</span>
+              <span class="trust-pill">🧭 Search + swipe discovery</span>
+              <span class="trust-pill">✨ AI trip planning ready</span>
+              <span class="trust-pill">🏖 Built for the Gulf Coast</span>
+            </div>
+          </div>
+
+          <div class="phone-showcase" aria-label="Trip Swipe app preview">
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="phone-hero">
+                  <div class="phone-top">
+                    <div class="circle-icon">☰</div>
+                    <div class="circle-icon">♡</div>
+                  </div>
+                  <div class="photo-count">1 / 18 📷</div>
+                </div>
+
+                <div class="phone-content">
+                  <h3>Circle Boat</h3>
+                  <div class="meta">
+                    <span>📍 Orange Beach, AL</span>
+                    <span class="rating">★ 4.9</span>
+                    <span>(128 reviews)</span>
+                    <span class="verified">🛡 Verified</span>
+                  </div>
+
+                  <div class="tags">
+                    <span class="tag blue">On the Water</span>
+                    <span class="tag green">Family Fun</span>
+                    <span class="tag purple">Unique Experience</span>
+                    <span class="tag orange">Groups</span>
+                  </div>
+
+                  <div class="phone-card">
+                    <strong>Relax, cruise, and make memories.</strong>
+                    Spacious, stable, and perfect for families and friends.
+                  </div>
+
+                  <div class="swipe-actions">
+                    <div class="swipe-action">✕<br>PASS</div>
+                    <div class="swipe-action">ⓘ<br>INFO</div>
+                    <div class="swipe-action save">♥<br>SAVE</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="floating-card">
+              <h4>Search the Coast</h4>
+              <p>Find happy hour, live music, crab legs, boat rentals, waterfront dining, and more.</p>
+              <form class="mini-search">
+                <input type="text" placeholder='Try "happy hour"' />
+                <button type="button">⌕</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tourists">
+        <div class="container">
+          <div class="section-head center">
+            <div class="section-kicker">Two ways to discover</div>
+            <h2>Search when you know. Swipe when you don’t.</h2>
+            <p>
+              Gulf Coast Radar helps visitors find exactly what they want.
+              Trip Swipe helps them discover what they did not know they were looking for.
+            </p>
+          </div>
+
+          <div class="split-cards">
+            <article class="product-card search">
+              <div class="product-icon">⌕</div>
+              <h3>Gulf Coast Radar</h3>
+              <p>
+                A local search engine and directory for restaurants, happy hours, live music,
+                events, menus, activities, nightlife, and experiences.
+              </p>
+              <div class="feature-list">
+                <div class="feature-item"><span class="check">✓</span> Search by menu item, category, event, or vibe</div>
+                <div class="feature-item"><span class="check">✓</span> Find what is open, nearby, waterfront, kid-friendly, or live tonight</div>
+                <div class="feature-item"><span class="check">✓</span> View business profiles, menus, photos, specials, and directions</div>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="product-icon">♥</div>
+              <h3>Trip Swipe</h3>
+              <p>
+                A swipe-based discovery tool where visitors save places they like,
+                pass on what they do not, and build a trip around their real interests.
+              </p>
+              <div class="feature-list">
+                <div class="feature-item"><span class="check">✓</span> Swipe restaurants, bars, events, boat rentals, and activities</div>
+                <div class="feature-item"><span class="check">✓</span> Save favorites into one trip plan</div>
+                <div class="feature-item"><span class="check">✓</span> Use saved places to build a personalized itinerary</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="search-panel">
+            <div class="search-panel-top">
+              <div class="section-kicker">What visitors can search</div>
+              <h2>Built around real beach-trip questions.</h2>
+              <p>
+                Not generic listings. Real local searches people make when they are hungry,
+                bored, planning, or ready to spend.
+              </p>
+
+              <form class="big-search">
+                <input type="text" placeholder='Try "crab legs", "live music tonight", "boat rental", "happy hour"...' />
+                <button type="button">⌕</button>
+              </form>
+            </div>
+
+            <div class="chips">
+              <span class="chip">🍽 Restaurants</span>
+              <span class="chip">🍻 Happy Hour</span>
+              <span class="chip">🎵 Live Music</span>
+              <span class="chip">🚤 Boat Rentals</span>
+              <span class="chip">👨‍👩‍👧 Family Fun</span>
+              <span class="chip">🍸 Nightlife</span>
+              <span class="chip">☕ Coffee</span>
+              <span class="chip">🗓 Events</span>
+              <span class="chip">🌅 Waterfront</span>
+              <span class="chip">🦀 Seafood</span>
+              <span class="chip">🌙 Open Late</span>
+              <span class="chip">🐶 Dog Friendly</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">How it works</div>
+            <h2>From random searching to a real trip plan.</h2>
+            <p>
+              The flow is simple: find places, swipe options, save favorites, then turn those saved spots into a trip.
+            </p>
+          </div>
+
+          <div class="steps">
+            <article class="step-card">
+              <div class="step-number">1</div>
+              <h3>Search the Gulf Coast</h3>
+              <p>Visitors search restaurants, menus, specials, live music, events, boat rentals, and things to do.</p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">2</div>
+              <h3>Swipe what fits</h3>
+              <p>Trip Swipe shows places one at a time so users can save, pass, or tap for more details.</p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">3</div>
+              <h3>Save favorites</h3>
+              <p>Restaurants, activities, events, and experiences are saved into one trip list.</p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">4</div>
+              <h3>Plan & go</h3>
+              <p>Saved places become a practical itinerary with directions, booking links, menus, and trip details.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="business" id="business">
+        <div class="container business-grid">
+          <div class="business-panel">
+            <div class="section-kicker">For local businesses</div>
+            <h2>Your business should show up when visitors are ready to spend.</h2>
+            <p>
+              Tourists are already searching Google, Facebook, old PDFs, random websites,
+              and outdated directories. Gulf Coast Radar puts your business into a local platform
+              built for discovery, planning, and action.
+            </p>
+            <a class="btn btn-primary" href="#pricing">See Business Options</a>
+          </div>
+
+          <div>
+            <div class="data-flow">
+              <div class="flow-row">
+                <div class="flow-label">Enter once</div>
+                <div class="flow-text">Add business details, photos, menus, specials, happy hour, events, booking links, and tags.</div>
+              </div>
+              <div class="flow-row">
+                <div class="flow-label">Show everywhere</div>
+                <div class="flow-text">That structured data can power search results, Trip Swipe cards, business profiles, QR menus, and AI trip planning.</div>
+              </div>
+              <div class="flow-row">
+                <div class="flow-label">Convert faster</div>
+                <div class="flow-text">Visitors can call, open directions, view menus, save to trip, share, book, or join loyalty from one profile.</div>
+              </div>
+            </div>
+
+            <div style="height: 24px;"></div>
+
+            <div class="module-grid">
+              <div class="module">
+                <b>Restaurants</b>
+                <p>Menus, specials, happy hour, photos, live music, reservations, and QR menus.</p>
+              </div>
+              <div class="module">
+                <b>Bars & Nightlife</b>
+                <p>Drink specials, karaoke, trivia, late hours, music schedules, and event visibility.</p>
+              </div>
+              <div class="module">
+                <b>Boat Rentals</b>
+                <p>Photos, pricing, duration options, booking links, group size, and experience details.</p>
+              </div>
+              <div class="module">
+                <b>Musicians</b>
+                <p>Upcoming gigs, venues, profiles, social links, and searchable event placement.</p>
+              </div>
+              <div class="module">
+                <b>Activities</b>
+                <p>Dolphin cruises, jet skis, parasailing, family attractions, tours, and ticket links.</p>
+              </div>
+              <div class="module">
+                <b>Vacation Hosts</b>
+                <p>Give guests a better local guide instead of sending them to random searches.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-head center">
+            <div class="section-kicker">The difference</div>
+            <h2>This is not just another directory.</h2>
+            <p>
+              Static listings are not enough. The real value is structured business data that can power search, swipe, AI, bookings, QR menus, and recommendations.
+            </p>
+          </div>
+
+          <div class="comparison">
+            <table>
+              <thead>
+                <tr>
+                  <th>Old Tourism Sites</th>
+                  <th>Gulf Coast Radar + Trip Swipe</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Static listings that go stale</td>
+                  <td>Structured business profiles built for updates, search, and discovery</td>
+                </tr>
+                <tr>
+                  <td>Visitors scroll through long generic lists</td>
+                  <td>Visitors search directly or swipe through personalized options</td>
+                </tr>
+                <tr>
+                  <td>Menus and specials are buried in PDFs or posts</td>
+                  <td>Menus, happy hours, events, and specials can be organized and searchable</td>
+                </tr>
+                <tr>
+                  <td>No real save or trip-planning system</td>
+                  <td>Users save favorites and build a trip around what they actually like</td>
+                </tr>
+                <tr>
+                  <td>Businesses get listed but do not stand out</td>
+                  <td>Businesses get action buttons, photos, tags, offers, bookings, and trip placement</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="container">
+          <div class="section-head center">
+            <div class="section-kicker">Launch offer</div>
+            <h2>Business listing options.</h2>
+            <p>
+              Start simple. Upgrade when you want more visibility, richer content, or a full marketing profile.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <article class="price-card">
+              <h3>Basic Listing</h3>
+              <p>Best for businesses that want to be found.</p>
+              <ul class="price-list">
+                <li>Business profile</li>
+                <li>Photos</li>
+                <li>Phone, website, and directions</li>
+                <li>Category tags</li>
+                <li>Basic description</li>
+                <li>Search visibility</li>
+              </ul>
+              <a class="btn btn-secondary" href="mailto:hello@gulfcoastradar.com?subject=Basic Listing">Get Listed</a>
+            </article>
+
+            <article class="price-card featured">
+              <span class="badge">Most Popular</span>
+              <h3>Featured Listing</h3>
+              <p>Best for businesses that want more exposure.</p>
+              <ul class="price-list">
+                <li>Everything in Basic</li>
+                <li>Priority placement options</li>
+                <li>Happy hour section</li>
+                <li>Specials section</li>
+                <li>Event promotion</li>
+                <li>Trip Swipe card placement</li>
+              </ul>
+              <a class="btn btn-primary" href="mailto:hello@gulfcoastradar.com?subject=Featured Listing">Become Featured</a>
+            </article>
+
+            <article class="price-card">
+              <h3>Full Marketing Profile</h3>
+              <p>Best for businesses that want the full system.</p>
+              <ul class="price-list">
+                <li>Everything in Featured</li>
+                <li>Full menu setup</li>
+                <li>Photo-enhanced listing</li>
+                <li>Live music/event calendar</li>
+                <li>QR menu option</li>
+                <li>Promotional campaign support</li>
+              </ul>
+              <a class="btn btn-secondary" href="mailto:hello@gulfcoastradar.com?subject=Full Marketing Profile">Build My Profile</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="cta-band">
+            <div>
+              <h2>The Gulf Coast is full of great places. Visitors need a better way to find them.</h2>
+              <p>
+                Gulf Coast Radar helps people discover what is happening. Trip Swipe helps them choose what fits.
+                Businesses get better visibility. Visitors get better trips.
+              </p>
+            </div>
+            <div>
+              <a class="btn btn-primary" href="#start">Start Exploring Free</a>
+              <div style="height: 12px;"></div>
+              <a class="btn btn-secondary" href="#business">List Your Business</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-row">
+        <div>
+          <div>© 2026 CyberCheck Inc. &nbsp;·&nbsp; <a href="https://gulfcoastalhub.com/" style="color:inherit;">gulfcoastalhub.com</a> &nbsp;·&nbsp; <a href="mailto:info@cybercheckinc.com" style="color:inherit;">info@cybercheckinc.com</a> &nbsp;·&nbsp; (205) 810-4950</div>
+          <div style="margin-top:6px;font-size:13px;"><a href="https://gulfcoastalhub.com/privacy" style="color:inherit;">Privacy Policy</a> &nbsp;·&nbsp; <a href="https://gulfcoastalhub.com/terms" style="color:inherit;">Terms of Service</a></div>
+          <div style="margin-top:6px;font-size:11px;opacity:0.5;">SMS: Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out or HELP for help.</div>
+        </div>
+        <div class="footer-links">
+          <a href="#tourists">Tourists</a>
+          <a href="#business">Businesses</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+<script>
+  (function(){
+    var btn = document.getElementById('pnavBtn');
+    var overlay = document.getElementById('pnavOverlay');
+    var close = document.getElementById('pnavClose');
+    if(btn) btn.onclick = function(){ overlay.classList.add('open'); };
+    if(close) close.onclick = function(){ overlay.classList.remove('open'); };
+    if(overlay) overlay.querySelectorAll('a').forEach(function(a){
+      a.onclick = function(){ overlay.classList.remove('open'); };
+    });
+  })();
+</script>
+
+</body>
+</html>
